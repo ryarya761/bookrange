@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>个人图书书架管理系统 - 支持非连续范围与空架子</title>
+    <style>
+        /* 样式与之前完全一致，为节省篇幅此处省略，实际使用请复制上一版完整样式 */
+        * { box-sizing: border-box; user-select: none; }
+        body { font-family: 'Segoe UI', 'Roboto', sans-serif; background: #f5f7fa; margin: 0; padding: 20px; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 1400px; width: 100%; background: white; border-radius: 28px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1); padding: 24px 20px 32px; }
+        h1 { font-size: 1.8rem; font-weight: 600; margin: 0 0 6px 0; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .sub { color: #475569; border-left: 3px solid #3b82f6; padding-left: 12px; margin: 0 0 20px 0; font-size: 0.9rem; }
+        .upload-area { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 20px; padding: 12px 20px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+        button, .upload-label, .backup-btn, .reset-btn, .save-btn, .undo-btn, .revert-btn, .edit-btn { background: #3b82f6; color: white; padding: 6px 16px; border-radius: 40px; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: background 0.2s; display: inline-block; border: none; }
+        .save-btn { background: #10b981; }
+        .undo-btn { background: #f59e0b; }
+        .revert-btn { background: #8b5cf6; }
+        .edit-btn { background: #6366f1; }
+        .backup-btn { background: #334155; }
+        .reset-btn { background: #ef4444; }
+        button:hover, .upload-label:hover { filter: brightness(0.9); }
+        input[type="file"] { display: none; }
+        .file-info { font-size: 0.8rem; color: #334155; background: #eef2ff; padding: 4px 12px; border-radius: 30px; }
+        .nav-bar { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 10px 18px; border-radius: 60px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .shelf-title { font-size: 1.3rem; font-weight: 700; background: white; padding: 4px 18px; border-radius: 40px; color: #0f172a; }
+        .nav-buttons { display: flex; gap: 12px; }
+        .nav-btn { background: white; border: none; font-size: 1.6rem; width: 48px; height: 48px; border-radius: 40px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; color: #1e293b; }
+        .nav-btn:hover:not(:disabled) { background: #e2e8f0; transform: scale(0.96); }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .stats { font-size: 0.85rem; background: #e6f0ff; padding: 6px 16px; border-radius: 30px; font-weight: 500; }
+        .jump-area { display: flex; gap: 8px; align-items: center; background: white; padding: 4px 12px; border-radius: 40px; }
+        .jump-area input { border: 1px solid #cbd5e1; border-radius: 30px; padding: 6px 12px; width: 140px; font-size: 0.8rem; }
+        .books-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; align-items: flex-start; margin-top: 20px; max-height: 65vh; overflow-y: auto; padding: 8px 4px 12px; }
+        .book-card { background: #ffffff; border-radius: 18px; padding: 10px 12px; min-width: 130px; text-align: center; font-size: 0.85rem; font-weight: 500; font-family: 'Courier New', monospace; box-shadow: 0 2px 6px rgba(0,0,0,0.02); border: 1px solid #e2e8f0; transition: 0.1s linear; cursor: pointer; position: relative; }
+        .book-card.edit-mode { cursor: default; padding-bottom: 8px; }
+        .book-card.status-available { background: #dcfce7; border-color: #86efac; color: #14532d; }
+        .book-card.status-borrowed { background: #e2e8f0; border-color: #cbd5e1; color: #334155; text-decoration: line-through; }
+        .book-card.status-lost { background: #e2e8f0; border-color: #cbd5e1; color: #4b5563; text-decoration: line-through; }
+        .lost-star { font-size: 1rem; margin-left: 4px; color: #f59e0b; display: inline-block; }
+        .borrow-count { font-size: 0.7rem; background: rgba(0,0,0,0.05); border-radius: 20px; padding: 2px 6px; margin-top: 4px; display: inline-block; font-weight: normal; font-family: sans-serif; }
+        .edit-controls { margin-top: 8px; display: flex; justify-content: center; gap: 8px; }
+        .edit-controls button { background: #e2e8f0; color: #1e293b; border: none; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; cursor: pointer; }
+        .edit-controls button:hover { background: #cbd5e1; }
+        .add-book-area { margin-top: 20px; padding: 12px; background: #f1f5f9; border-radius: 28px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .add-book-area input { flex: 1; padding: 8px 12px; border-radius: 40px; border: 1px solid #cbd5e1; font-family: monospace; }
+        .empty-msg { text-align: center; padding: 48px; background: #f1f5f9; border-radius: 32px; color: #475569; }
+        footer { margin-top: 28px; text-align: center; font-size: 0.7rem; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 16px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .unsaved-badge { background: #fef3c7; color: #b45309; border-radius: 40px; padding: 4px 12px; font-size: 0.7rem; font-weight: bold; }
+        @media (max-width: 700px) { .container { padding: 16px; } .book-card { min-width: 100px; padding: 8px; font-size: 0.75rem; } .shelf-title { font-size: 1rem; } .jump-area input { width: 100px; } }
+    </style>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>📚 我的书架地图 <span style="font-size:0.9rem;">📊 支持非连续范围与空架子</span></h1>
+    <div class="sub">✦ 上传Excel（格式：第一列物理排号，之后每5列为一组：书架编号、分类号、类号、起始种次号、结束种次号）<br>
+        ✦ 自动识别空架子（起始或结束为“空”）；非连续范围（如I561.55/100 → I561.63/48）只生成头尾两本书<br>
+        ✦ 支持结束种次号直接写完整索书号；书架按物理排号+书架编号自然排序</div>
+
+    <div class="upload-area">
+        <label class="upload-label" for="excelInput">📂 上传Excel</label>
+        <input type="file" id="excelInput" accept=".xlsx, .xls">
+        <button id="saveCurrentShelfBtn" class="save-btn">💾 保存当前排</button>
+        <button id="undoLastBtn" class="undo-btn">↩️ 撤销上一步</button>
+        <button id="revertShelfBtn" class="revert-btn">🔄 恢复当前排</button>
+        <button id="editModeBtn" class="edit-btn">✏️ 编辑当前排</button>
+        <button id="exportStatusBtn" class="backup-btn">📤 导出完整备份</button>
+        <label class="backup-btn import" for="importStatusBackupInput">📂 导入备份</label>
+        <input type="file" id="importStatusBackupInput" accept=".json">
+        <button id="resetDemoBtn" class="reset-btn">🔄 重置示例</button>
+        <div class="file-info" id="fileStatus">未上传文件，使用示例数据</div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="shelf-title" id="currentShelfLabel">📖 示例书架</div>
+        <div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" title="上一格（键盘↑）">⬆️</button>
+            <button class="nav-btn" id="nextBtn" title="下一格（键盘↓）">⬇️</button>
+        </div>
+        <div class="stats" id="pageStats">第1 / 1格</div>
+        <div class="jump-area"><input type="text" id="jumpInput" placeholder="书架编号 如 A1-1"><button id="jumpBtn" class="save-btn" style="background:#3b82f6;">跳转</button></div>
+        <div class="jump-area"><input type="text" id="searchInput" placeholder="索书号 如 I561.45/23"><button id="searchBtn" class="save-btn" style="background:#3b82f6;">检索</button></div>
+        <div id="unsavedIndicator" class="unsaved-badge" style="display: none;">⚠️ 未保存修改</div>
+    </div>
+
+    <div id="booksContainer" class="books-grid"><div class="empty-msg">等待加载数据...</div></div>
+    <div id="addBookArea" style="display: none;" class="add-book-area">
+        <input type="text" id="newCallNumberInput" placeholder="输入新索书号，例如 I561.45/23">
+        <button id="addBookBtn" class="save-btn">➕ 添加图书</button>
+        <button id="exitEditModeBtn" class="backup-btn">退出编辑</button>
+    </div>
+    <footer><span>📌 编辑模式下可增删/移动图书，完成后须手动保存；切换书架时会提醒保存未保存的修改</span><span>⬆️ ⬇️ 键盘上下键翻页 | 🔍 检索索书号自动定位 | 🚀 跳转书架编号</span></footer>
+</div>
+
+<script>
+    // ---------- 全局变量与持久化（保持不变）----------
+    let shelves = [];
+    let currentIndex = 0;
+    let editMode = false;
+    const STORAGE_SHELVES_KEY = "bookshelf_shelves_v6";
+    const STORAGE_BOOK_DATA_KEY = "bookshelf_bookData_v6";
+    let pendingShelf = null;
+    let pendingData = new Map();
+    let hasUnsaved = false;
+    let undoStack = [];
+
+    // 自然排序函数（同上）
+    function naturalCompare(a, b) {
+        const regex = /(\d+)|(\D+)/g;
+        const aParts = a.match(regex) || [];
+        const bParts = b.match(regex) || [];
+        for (let i = 0; i < Math.min(aParts.length, bParts.length); i++) {
+            const aPart = aParts[i];
+            const bPart = bParts[i];
+            const aNum = parseInt(aPart, 10);
+            const bNum = parseInt(bPart, 10);
+            if (!isNaN(aNum) && !isNaN(bNum)) {
+                if (aNum !== bNum) return aNum - bNum;
+            } else {
+                if (aPart !== bPart) return aPart < bPart ? -1 : 1;
+            }
+        }
+        return aParts.length - bParts.length;
+    }
+
+    function sortShelves(shelvesArray) {
+        return shelvesArray.slice().sort((s1, s2) => {
+            const num1 = parseInt(s1.physicalRow, 10) || 0;
+            const num2 = parseInt(s2.physicalRow, 10) || 0;
+            if (num1 !== num2) return num1 - num2;
+            const id1 = s1.id.split(' ').pop() || s1.id;
+            const id2 = s2.id.split(' ').pop() || s2.id;
+            return naturalCompare(id1, id2);
+        });
+    }
+
+    function loadShelvesFromLocal() {
+        const stored = localStorage.getItem(STORAGE_SHELVES_KEY);
+        if (stored) {
+            try {
+                const parsed = JSON.parse(stored);
+                if (Array.isArray(parsed) && parsed.length) {
+                    shelves = sortShelves(parsed);
+                    return true;
+                }
+            } catch(e) {}
+        }
+        return false;
+    }
+    function saveShelvesToLocal() {
+        if (shelves.length) {
+            const toStore = shelves.map(s => ({ id: s.id, start: s.start, end: s.end, bookList: s.bookList, physicalRow: s.physicalRow }));
+            localStorage.setItem(STORAGE_SHELVES_KEY, JSON.stringify(toStore));
+        } else {
+            localStorage.removeItem(STORAGE_SHELVES_KEY);
+        }
+    }
+    function loadBookDataMap() {
+        const stored = localStorage.getItem(STORAGE_BOOK_DATA_KEY);
+        if (!stored) return new Map();
+        try {
+            const obj = JSON.parse(stored);
+            return new Map(Object.entries(obj));
+        } catch(e) { return new Map(); }
+    }
+    function saveBookDataMap(map) {
+        const obj = Object.fromEntries(map);
+        localStorage.setItem(STORAGE_BOOK_DATA_KEY, JSON.stringify(obj));
+    }
+    function getFinalBookData(shelfId, callnumber) {
+        const key = `${shelfId}|${callnumber}`;
+        if (pendingData.has(key)) return { ...pendingData.get(key) };
+        const map = loadBookDataMap();
+        const existing = map.get(key);
+        if (existing) return { status: existing.status, borrowCount: existing.borrowCount };
+        return { status: 'available', borrowCount: 0 };
+    }
+    function setBookData(shelfId, callnumber, status, borrowCount) {
+        const key = `${shelfId}|${callnumber}`;
+        pendingData.set(key, { status, borrowCount });
+        hasUnsaved = true;
+        document.getElementById('unsavedIndicator').style.display = 'inline-block';
+    }
+    function getCurrentBookList() {
+        if (editMode && pendingShelf !== null) return pendingShelf;
+        if (shelves[currentIndex]) return shelves[currentIndex].bookList;
+        return [];
+    }
+    function saveCurrentShelfChanges() {
+        const shelf = shelves[currentIndex];
+        if (!shelf) return false;
+        let changed = false;
+        if (editMode && pendingShelf !== null) {
+            shelf.bookList = [...pendingShelf];
+            if (shelf.bookList.length) {
+                shelf.start = shelf.bookList[0];
+                shelf.end = shelf.bookList[shelf.bookList.length-1];
+            } else {
+                shelf.start = "";
+                shelf.end = "";
+            }
+            changed = true;
+        }
+        const persistentMap = loadBookDataMap();
+        for (let [key, data] of pendingData.entries()) {
+            if (key.startsWith(shelf.id + '|')) {
+                persistentMap.set(key, { status: data.status, borrowCount: data.borrowCount });
+                changed = true;
+            }
+        }
+        if (changed) {
+            saveBookDataMap(persistentMap);
+            saveShelvesToLocal();
+            for (let [key, _] of pendingData.entries()) {
+                if (key.startsWith(shelf.id + '|')) pendingData.delete(key);
+            }
+            if (editMode) pendingShelf = null;
+            hasUnsaved = false;
+            undoStack = [];
+            document.getElementById('unsavedIndicator').style.display = 'none';
+            alert("当前书架已保存");
+            renderCurrentShelf();
+            return true;
+        } else {
+            alert("没有未保存的修改");
+            return false;
+        }
+    }
+    function revertCurrentShelf() {
+        if (!hasUnsaved && !editMode) {
+            alert("没有未保存的修改");
+            return;
+        }
+        const shelf = shelves[currentIndex];
+        if (!shelf) return;
+        for (let [key, _] of pendingData.entries()) {
+            if (key.startsWith(shelf.id + '|')) pendingData.delete(key);
+        }
+        if (editMode) pendingShelf = null;
+        hasUnsaved = false;
+        undoStack = [];
+        document.getElementById('unsavedIndicator').style.display = 'none';
+        renderCurrentShelf();
+        alert("已恢复至上一次保存的状态");
+    }
+    function undoLastStatus() {
+        if (undoStack.length === 0) {
+            alert("没有可撤销的状态操作");
+            return;
+        }
+        const last = undoStack.pop();
+        const { key, oldStatus, oldCount } = last;
+        const shelfId = key.split('|')[0];
+        if (shelfId !== shelves[currentIndex]?.id) {
+            undoStack = [];
+            alert("历史记录已失效");
+            return;
+        }
+        pendingData.set(key, { status: oldStatus, borrowCount: oldCount });
+        hasUnsaved = true;
+        document.getElementById('unsavedIndicator').style.display = 'inline-block';
+        renderCurrentShelf();
+    }
+    function handleBookClick(callnumber, currentStatus, currentCount) {
+        if (editMode) return;
+        let newStatus, newCount = currentCount;
+        if (currentStatus === 'available') {
+            newStatus = 'borrowed';
+            newCount = currentCount + 1;
+        } else if (currentStatus === 'borrowed') {
+            newStatus = 'lost';
+        } else {
+            newStatus = 'available';
+        }
+        const shelf = shelves[currentIndex];
+        const key = `${shelf.id}|${callnumber}`;
+        undoStack.push({ key, oldStatus: currentStatus, oldCount: currentCount, newStatus, newCount });
+        setBookData(shelf.id, callnumber, newStatus, newCount);
+        renderCurrentShelf();
+    }
+    function enterEditMode() {
+        if (editMode) return;
+        if (!shelves.length) return;
+        editMode = true;
+        pendingShelf = [...shelves[currentIndex].bookList];
+        renderCurrentShelf();
+        document.getElementById('addBookArea').style.display = 'flex';
+        document.getElementById('editModeBtn').style.display = 'none';
+    }
+    function exitEditMode() {
+        if (!editMode) return;
+        if (hasUnsaved && pendingShelf !== null) {
+            if (!confirm("退出编辑会丢失未保存的结构修改，是否继续？")) return;
+        }
+        editMode = false;
+        pendingShelf = null;
+        renderCurrentShelf();
+        document.getElementById('addBookArea').style.display = 'none';
+        document.getElementById('editModeBtn').style.display = 'inline-block';
+    }
+    function addNewBook() {
+        const input = document.getElementById('newCallNumberInput');
+        let newCall = input.value.trim();
+        if (!newCall) return;
+        if (!newCall.includes('/')) {
+            alert("索书号格式错误，应包含 '/' ，例如 I561.45/23");
+            return;
+        }
+        const currentList = getCurrentBookList();
+        if (currentList.includes(newCall)) {
+            alert("该书已在当前排，不能重复添加");
+            return;
+        }
+        pendingShelf.push(newCall);
+        hasUnsaved = true;
+        document.getElementById('unsavedIndicator').style.display = 'inline-block';
+        input.value = '';
+        renderCurrentShelf();
+    }
+    function deleteBook(index) {
+        const currentList = getCurrentBookList();
+        const call = currentList[index];
+        if (!confirm(`确定要删除 ${call} 吗？`)) return;
+        pendingShelf.splice(index, 1);
+        hasUnsaved = true;
+        document.getElementById('unsavedIndicator').style.display = 'inline-block';
+        const shelf = shelves[currentIndex];
+        const key = `${shelf.id}|${call}`;
+        pendingData.delete(key);
+        renderCurrentShelf();
+    }
+    function moveUp(index) {
+        if (index === 0) return;
+        const currentList = getCurrentBookList();
+        [currentList[index-1], currentList[index]] = [currentList[index], currentList[index-1]];
+        hasUnsaved = true;
+        document.getElementById('unsavedIndicator').style.display = 'inline-block';
+        renderCurrentShelf();
+    }
+    function moveDown(index) {
+        const currentList = getCurrentBookList();
+        if (index === currentList.length-1) return;
+        [currentList[index+1], currentList[index]] = [currentList[index], currentList[index+1]];
+        hasUnsaved = true;
+        document.getElementById('unsavedIndicator').style.display = 'inline-block';
+        renderCurrentShelf();
+    }
+    function renderCurrentShelf() {
+        const container = document.getElementById('booksContainer');
+        const shelfLabel = document.getElementById('currentShelfLabel');
+        const pageStats = document.getElementById('pageStats');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const editBtn = document.getElementById('editModeBtn');
+        if (!shelves.length) {
+            container.innerHTML = '<div class="empty-msg">📭 暂无数据，请上传Excel或重置示例</div>';
+            shelfLabel.innerText = '📭 无数据';
+            pageStats.innerText = '0 / 0';
+            prevBtn.disabled = true; nextBtn.disabled = true;
+            editBtn.style.display = 'none';
+            document.getElementById('addBookArea').style.display = 'none';
+            return;
+        }
+        const shelf = shelves[currentIndex];
+        shelfLabel.innerText = `📚 ${shelf.id}  (${shelf.start || '空'} ～ ${shelf.end || '空'})`;
+        pageStats.innerText = `第 ${currentIndex+1} / ${shelves.length} 格`;
+        prevBtn.disabled = (currentIndex === 0);
+        nextBtn.disabled = (currentIndex === shelves.length-1);
+        editBtn.style.display = editMode ? 'none' : 'inline-block';
+        const bookList = getCurrentBookList();
+        if (!bookList.length) {
+            container.innerHTML = '<div class="empty-msg">📭 空书架（无图书）</div>';
+            if (editMode) document.getElementById('addBookArea').style.display = 'flex';
+            return;
+        }
+        container.innerHTML = '';
+        for (let i = 0; i < bookList.length; i++) {
+            const call = bookList[i];
+            const { status, borrowCount } = getFinalBookData(shelf.id, call);
+            const card = document.createElement('div');
+            card.className = `book-card status-${status}`;
+            if (editMode) card.classList.add('edit-mode');
+            let innerHtml = `<div>${call}</div>`;
+            if (borrowCount > 0) innerHtml += `<div class="borrow-count">📖 ${borrowCount}</div>`;
+            if (status === 'lost') innerHtml += `<span class="lost-star">⭐</span>`;
+            if (editMode) {
+                innerHtml += `<div class="edit-controls"><button class="move-up" data-index="${i}">↑</button><button class="move-down" data-index="${i}">↓</button><button class="delete-book" data-index="${i}">✖️</button></div>`;
+            }
+            card.innerHTML = innerHtml;
+            if (!editMode) {
+                card.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') return;
+                    handleBookClick(call, status, borrowCount);
+                });
+            }
+            container.appendChild(card);
+        }
+        if (editMode) {
+            document.querySelectorAll('.move-up').forEach(btn => {
+                btn.addEventListener('click', (e) => { e.stopPropagation(); moveUp(parseInt(btn.dataset.index)); });
+            });
+            document.querySelectorAll('.move-down').forEach(btn => {
+                btn.addEventListener('click', (e) => { e.stopPropagation(); moveDown(parseInt(btn.dataset.index)); });
+            });
+            document.querySelectorAll('.delete-book').forEach(btn => {
+                btn.addEventListener('click', (e) => { e.stopPropagation(); deleteBook(parseInt(btn.dataset.index)); });
+            });
+            document.getElementById('addBookArea').style.display = 'flex';
+        } else {
+            document.getElementById('addBookArea').style.display = 'none';
+        }
+    }
+    function changeShelf(newIndex, skipUnsavedCheck = false) {
+        if (newIndex === currentIndex) return;
+        if (!skipUnsavedCheck && hasUnsaved) {
+            const choice = confirm("当前排有未保存的修改，是否保存后再切换？\n“确定”保存并切换，“取消”放弃修改并切换。");
+            if (choice) saveCurrentShelfChanges();
+            else revertCurrentShelf();
+        }
+        currentIndex = newIndex;
+        if (editMode) {
+            editMode = false;
+            pendingShelf = null;
+            document.getElementById('addBookArea').style.display = 'none';
+            document.getElementById('editModeBtn').style.display = 'inline-block';
+        }
+        renderCurrentShelf();
+    }
+    function jumpToShelf() {
+        const input = document.getElementById('jumpInput').value.trim();
+        if (!input) { alert("请输入书架编号，例如 A1-1 或 40排 A1-1"); return; }
+        const lowerInput = input.toLowerCase();
+        let matchedIndex = -1;
+        for (let i = 0; i < shelves.length; i++) {
+            const shelfId = shelves[i].id.toLowerCase();
+            if (shelfId === lowerInput || shelfId.includes(lowerInput) || lowerInput.includes(shelfId)) {
+                matchedIndex = i;
+                break;
+            }
+        }
+        if (matchedIndex === -1) { alert(`未找到包含 “${input}” 的书架`); return; }
+        changeShelf(matchedIndex, false);
+        document.getElementById('jumpInput').value = '';
+    }
+    function searchCallNumber() {
+        const searchStr = document.getElementById('searchInput').value.trim();
+        if (!searchStr) { alert("请输入索书号，例如 I561.45/23"); return; }
+        for (let i = 0; i < shelves.length; i++) {
+            const shelf = shelves[i];
+            if (shelf.bookList.includes(searchStr)) {
+                changeShelf(i, false);
+                setTimeout(() => { alert(`找到索书号 ${searchStr}，位于书架 ${shelf.id}`); }, 100);
+                document.getElementById('searchInput').value = '';
+                return;
+            }
+        }
+        alert(`未找到索书号 ${searchStr}`);
+    }
+
+    // ---------- 核心解析函数（支持非连续、空架子）----------
+    function isBlank(str) {
+        if (!str) return true;
+        const s = String(str).trim().toLowerCase();
+        return s === "" || s === "空" || s === "null" || s === "none";
+    }
+
+    function buildCallNumber(class1, class2, suffix) {
+        // 如果 suffix 已经包含 '/'，则直接返回 suffix（视为完整索书号）
+        if (suffix && suffix.includes('/')) return suffix;
+        let prefix = class1;
+        if (class2 && class2.trim() !== "") prefix += class2;
+        prefix += "/";
+        return prefix + suffix;
+    }
+
+    function generateBookListFlex(class1, class2, startRaw, endRaw) {
+        // 处理空架子
+        if (isBlank(startRaw) || isBlank(endRaw)) {
+            return [];
+        }
+        // 构造起始和结束的完整索书号
+        let startCall = buildCallNumber(class1, class2, startRaw);
+        let endCall = buildCallNumber(class1, class2, endRaw);
+        
+        // 如果起始和结束相同，只返回一个
+        if (startCall === endCall) return [startCall];
+        
+        // 尝试解析两个索书号的前缀和数字
+        function parseCall(call) {
+            const idx = call.lastIndexOf('/');
+            if (idx === -1) return { prefix: call + '/', num: NaN };
+            const prefix = call.substring(0, idx+1);
+            const numStr = call.substring(idx+1);
+            const num = parseInt(numStr, 10);
+            return { prefix, num: isNaN(num) ? NaN : num };
+        }
+        const start = parseCall(startCall);
+        const end = parseCall(endCall);
+        
+        // 如果前缀相同且都是有效数字，且起始数字 <= 结束数字，生成连续列表
+        if (start.prefix === end.prefix && !isNaN(start.num) && !isNaN(end.num) && start.num <= end.num) {
+            const list = [];
+            for (let i = start.num; i <= end.num; i++) {
+                list.push(start.prefix + i);
+            }
+            return list;
+        }
+        // 否则视为非连续范围，只返回起始和结束两本书（去重）
+        const list = [startCall];
+        if (endCall !== startCall) list.push(endCall);
+        return list;
+    }
+
+    function parseExcelToShelves(rows) {
+        if (!rows || rows.length < 2) return [];
+        const headers = rows[0];
+        let shelfHeaderCount = headers.filter(h => String(h).includes('书架编号')).length;
+        let isMultiGroup = (shelfHeaderCount > 1) || !String(headers[0]).includes('书架编号');
+        if (!isMultiGroup) {
+            return buildShelvesOld(rows);
+        } else {
+            const shelvesList = [];
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                if (!row || row.length === 0) continue;
+                let physicalRow = row[0] ? String(row[0]).trim() : '';
+                if (!physicalRow) continue;
+                for (let col = 1; col + 4 < row.length; col += 5) {
+                    let shelfIdRaw = row[col] ? String(row[col]).trim() : '';
+                    let class1 = row[col+1] ? String(row[col+1]).trim() : '';
+                    let class2 = row[col+2] ? String(row[col+2]).trim() : '';
+                    let startRaw = row[col+3] ? String(row[col+3]).trim() : '';
+                    let endRaw = row[col+4] ? String(row[col+4]).trim() : '';
+                    if (!shelfIdRaw) continue;  // 书架编号必须存在
+                    // 允许分类号为空？如果分类号为空，则无法构造索书号，跳过
+                    if (!class1 && (!isBlank(startRaw) || !isBlank(endRaw))) {
+                        console.warn(`书架 ${shelfIdRaw} 分类号为空，跳过`);
+                        continue;
+                    }
+                    // 处理空架子
+                    if (isBlank(startRaw) || isBlank(endRaw)) {
+                        shelvesList.push({
+                            id: `${physicalRow} ${shelfIdRaw}`,
+                            start: "",
+                            end: "",
+                            bookList: [],
+                            physicalRow: physicalRow
+                        });
+                        continue;
+                    }
+                    let bookList;
+                    try {
+                        bookList = generateBookListFlex(class1, class2, startRaw, endRaw);
+                    } catch(e) {
+                        console.warn(`生成失败: ${shelfIdRaw}`, e);
+                        continue;
+                    }
+                    // 即使是空列表也保留（但上面已经处理了空架子，这里应该不会空）
+                    if (bookList.length === 0) {
+                        shelvesList.push({
+                            id: `${physicalRow} ${shelfIdRaw}`,
+                            start: "",
+                            end: "",
+                            bookList: [],
+                            physicalRow: physicalRow
+                        });
+                        continue;
+                    }
+                    const shelfId = `${physicalRow} ${shelfIdRaw}`;
+                    shelvesList.push({
+                        id: shelfId,
+                        start: bookList[0],
+                        end: bookList[bookList.length-1],
+                        bookList: bookList,
+                        physicalRow: physicalRow
+                    });
+                }
+            }
+            return sortShelves(shelvesList);
+        }
+    }
+    function buildShelvesOld(rows) {
+        const shelvesList = [];
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            if (!row || row.length < 3) continue;
+            let shelfId = row[0] ? String(row[0]).trim() : '';
+            let startCall = row[1] ? String(row[1]).trim() : '';
+            let endCall = row[2] ? String(row[2]).trim() : '';
+            if (!shelfId) continue;
+            if (isBlank(startCall) || isBlank(endCall)) {
+                shelvesList.push({ id: shelfId, start: "", end: "", bookList: [], physicalRow: shelfId });
+                continue;
+            }
+            // 旧格式解析
+            const parse = (s) => {
+                const idx = s.lastIndexOf('/');
+                if (idx === -1) return { prefix: s + '/', num: NaN };
+                return { prefix: s.substring(0, idx+1), num: parseInt(s.substring(idx+1), 10) };
+            };
+            const start = parse(startCall);
+            const end = parse(endCall);
+            if (start.prefix !== end.prefix || isNaN(start.num) || isNaN(end.num)) {
+                shelvesList.push({ id: shelfId, start: startCall, end: endCall, bookList: [startCall, endCall], physicalRow: shelfId });
+                continue;
+            }
+            const bookList = [];
+            for (let n = start.num; n <= end.num; n++) bookList.push(start.prefix + n);
+            shelvesList.push({ id: shelfId, start: startCall, end: endCall, bookList, physicalRow: shelfId });
+        }
+        return sortShelves(shelvesList);
+    }
+
+    function handleExcelFile(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: "" });
+            try {
+                const newShelves = parseExcelToShelves(rows);
+                if (!newShelves.length) throw new Error("未解析出任何有效的书架格子");
+                if (hasUnsaved && !confirm("上传新文件会丢失当前未保存的修改，是否继续？")) return;
+                shelves = newShelves;
+                currentIndex = 0;
+                saveShelvesToLocal();
+                pendingData.clear();
+                hasUnsaved = false;
+                undoStack = [];
+                if (editMode) {
+                    editMode = false;
+                    pendingShelf = null;
+                    document.getElementById('addBookArea').style.display = 'none';
+                    document.getElementById('editModeBtn').style.display = 'inline-block';
+                }
+                renderCurrentShelf();
+                document.getElementById('fileStatus').innerHTML = `✅ 已加载 ${shelves.length} 个书架 (${file.name})`;
+            } catch(err) { alert("解析失败：" + err.message); }
+        };
+        reader.readAsArrayBuffer(file);
+    }
+
+    function loadDemoData() {
+        // 包含空架子、非连续范围、正常连续的例子
+        const demoRows = [
+            ["39排", "B4-1", "I", "561.45", "2", "22", "B5-1", "I", "561.45", "270", "336"],
+            ["39排", "B4-2", "I", "", "23", "37", "B5-2", "I", "", "350", "389"],
+            ["39排", "B4-3", "I", "", "38+", "54", "B5-3", "I", "", "392", "412"],
+            ["39排", "B4-4", "I", "561.45", "55", "125", "B5-4", "I", "561.45", "416", "440"],
+            ["39排", "B4-5", "I", "561.45", "131", "188", "B5-5", "I", "561.45", "436", "480"],
+            ["40排", "B2-3", "I", "561.55", "100", "561.63/48", "", "", "", "", ""],  // 非连续范围
+            ["41排", "C1-1", "I", "561.45", "空", "空", "", "", "", "", ""]          // 空架子
+        ];
+        const shelvesList = [];
+        for (let row of demoRows) {
+            let physicalRow = row[0];
+            for (let col = 1; col+4 < row.length; col+=5) {
+                let shelfIdRaw = row[col];
+                let class1 = row[col+1];
+                let class2 = row[col+2];
+                let startRaw = row[col+3];
+                let endRaw = row[col+4];
+                if (!shelfIdRaw) continue;
+                if (isBlank(startRaw) || isBlank(endRaw)) {
+                    shelvesList.push({
+                        id: `${physicalRow} ${shelfIdRaw}`,
+                        start: "",
+                        end: "",
+                        bookList: [],
+                        physicalRow: physicalRow
+                    });
+                    continue;
+                }
+                let bookList;
+                try {
+                    bookList = generateBookListFlex(class1, class2, startRaw, endRaw);
+                } catch(e) { continue; }
+                if (!bookList.length) continue;
+                shelvesList.push({
+                    id: `${physicalRow} ${shelfIdRaw}`,
+                    start: bookList[0],
+                    end: bookList[bookList.length-1],
+                    bookList: bookList,
+                    physicalRow: physicalRow
+                });
+            }
+        }
+        return sortShelves(shelvesList);
+    }
+
+    function resetToDemo() {
+        if (hasUnsaved && !confirm("重置示例会丢失当前未保存的修改，确定吗？")) return;
+        shelves = loadDemoData();
+        currentIndex = 0;
+        saveShelvesToLocal();
+        pendingData.clear();
+        hasUnsaved = false;
+        undoStack = [];
+        if (editMode) {
+            editMode = false;
+            pendingShelf = null;
+            document.getElementById('addBookArea').style.display = 'none';
+            document.getElementById('editModeBtn').style.display = 'inline-block';
+        }
+        renderCurrentShelf();
+        document.getElementById('fileStatus').innerHTML = '📖 已切换到示例数据（含空架子、非连续范围）';
+    }
+
+    function exportBackup() {
+        const shelvesCopy = shelves.map(s => ({ id: s.id, start: s.start, end: s.end, bookList: s.bookList, physicalRow: s.physicalRow }));
+        const bookData = Object.fromEntries(loadBookDataMap());
+        const backup = { shelves: shelvesCopy, bookData: bookData, version: 6 };
+        const dataStr = JSON.stringify(backup, null, 2);
+        const blob = new Blob([dataStr], {type: "application/json"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const now = new Date();
+        const timeStr = `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}_${now.getHours()}-${now.getMinutes()}-${now.getSeconds()}`;
+        a.download = `bookshelf_full_backup_${timeStr}.json`;
+        a.href = url;
+        a.click();
+        URL.revokeObjectURL(url);
+        alert("完整备份已导出");
+    }
+    function importBackup(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const backup = JSON.parse(e.target.result);
+                if (backup.shelves && backup.bookData) {
+                    localStorage.setItem(STORAGE_SHELVES_KEY, JSON.stringify(backup.shelves));
+                    localStorage.setItem(STORAGE_BOOK_DATA_KEY, JSON.stringify(backup.bookData));
+                    alert("导入成功！页面将刷新。");
+                    location.reload();
+                } else {
+                    alert("无效的备份文件");
+                }
+            } catch(err) { alert("解析失败：" + err.message); }
+        };
+        reader.readAsText(file);
+    }
+
+    function prevShelf() { if (shelves.length && currentIndex > 0) changeShelf(currentIndex-1); }
+    function nextShelf() { if (shelves.length && currentIndex < shelves.length-1) changeShelf(currentIndex+1); }
+
+    function bindEvents() {
+        document.getElementById('prevBtn').addEventListener('click', prevShelf);
+        document.getElementById('nextBtn').addEventListener('click', nextShelf);
+        document.getElementById('excelInput').addEventListener('change', e => { if (e.target.files[0]) handleExcelFile(e.target.files[0]); });
+        document.getElementById('saveCurrentShelfBtn').addEventListener('click', saveCurrentShelfChanges);
+        document.getElementById('undoLastBtn').addEventListener('click', undoLastStatus);
+        document.getElementById('revertShelfBtn').addEventListener('click', revertCurrentShelf);
+        document.getElementById('editModeBtn').addEventListener('click', enterEditMode);
+        document.getElementById('exitEditModeBtn').addEventListener('click', exitEditMode);
+        document.getElementById('addBookBtn').addEventListener('click', addNewBook);
+        document.getElementById('exportStatusBtn').addEventListener('click', exportBackup);
+        document.getElementById('importStatusBackupInput').addEventListener('change', e => { if (e.target.files[0]) importBackup(e.target.files[0]); });
+        document.getElementById('resetDemoBtn').addEventListener('click', resetToDemo);
+        document.getElementById('jumpBtn').addEventListener('click', jumpToShelf);
+        document.getElementById('searchBtn').addEventListener('click', searchCallNumber);
+        document.getElementById('jumpInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') jumpToShelf(); });
+        document.getElementById('searchInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') searchCallNumber(); });
+        window.addEventListener('keydown', e => {
+            if (e.key === 'ArrowUp') { e.preventDefault(); prevShelf(); }
+            else if (e.key === 'ArrowDown') { e.preventDefault(); nextShelf(); }
+            else if (e.key === 'Escape' && editMode) { exitEditMode(); }
+        });
+    }
+
+    function init() {
+        bindEvents();
+        if (loadShelvesFromLocal() && shelves.length) {
+            renderCurrentShelf();
+            document.getElementById('fileStatus').innerHTML = `📁 已从本地加载 ${shelves.length} 个书架（已排序）`;
+        } else {
+            resetToDemo();
+        }
+    }
+    init();
+</script>
+</body>
+</html>
