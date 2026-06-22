@@ -3,39 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>书架管理系统 - 拍照识别 + 空间规划</title>
+    <title>书架管理系统 - 点击书名编辑</title>
     <style>
-        *{box-sizing:border-box;user-select:none}body{font-family:'Segoe UI','Roboto',sans-serif;background:#f5f7fa;margin:0;padding:20px;min-height:100vh;display:flex;justify-content:center;align-items:center}.container{max-width:1400px;width:100%;background:white;border-radius:28px;box-shadow:0 20px 35px -12px rgba(0,0,0,0.1);padding:24px 20px 32px}h1{font-size:1.8rem;font-weight:600;margin:0 0 6px 0;color:#1e293b;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sub{color:#475569;border-left:3px solid #3b82f6;padding-left:12px;margin:0 0 20px 0;font-size:0.9rem}.upload-area{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:20px;padding:12px 20px;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}button,.upload-label,.backup-btn,.reset-btn,.save-btn,.undo-btn,.revert-btn,.edit-btn,.heatmap-btn,.photo-btn,.space-btn{background:#3b82f6;color:white;padding:6px 16px;border-radius:40px;font-size:0.8rem;font-weight:500;cursor:pointer;transition:background .2s;display:inline-block;border:none}.photo-btn{background:#8b5cf6}.space-btn{background:#f59e0b}.save-btn{background:#10b981}.undo-btn{background:#f59e0b}.revert-btn{background:#8b5cf6}.edit-btn{background:#6366f1}.backup-btn{background:#334155}.reset-btn{background:#ef4444}.danger-btn{background:#ef4444}button:hover,.upload-label:hover{filter:brightness(0.9)}input[type=file]{display:none}.file-info{font-size:.8rem;color:#334155;background:#eef2ff;padding:4px 12px;border-radius:30px}.nav-bar{display:flex;justify-content:space-between;align-items:center;background:#f1f5f9;padding:10px 18px;border-radius:60px;margin-bottom:24px;flex-wrap:wrap;gap:12px}.shelf-title{font-size:1.3rem;font-weight:700;background:white;padding:4px 18px;border-radius:40px;color:#0f172a}.nav-buttons{display:flex;gap:12px}.nav-btn{background:white;border:none;font-size:1.6rem;width:48px;height:48px;border-radius:40px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.08);transition:all .2s;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;color:#1e293b}.nav-btn:hover:not(:disabled){background:#e2e8f0;transform:scale(.96)}.nav-btn:disabled{opacity:.4;cursor:not-allowed}.stats{font-size:.85rem;background:#e6f0ff;padding:6px 16px;border-radius:30px;font-weight:500}.jump-area{display:flex;gap:8px;align-items:center;background:white;padding:4px 12px;border-radius:40px}.jump-area input{border:1px solid #cbd5e1;border-radius:30px;padding:6px 12px;width:140px;font-size:.8rem}.books-grid{display:flex;flex-direction:column;gap:16px;margin-top:20px;max-height:70vh;overflow-y:auto;padding:8px 4px 12px}.section-title{font-weight:600;font-size:1rem;color:#1e293b;margin:8px 0 4px 0;padding:4px 8px;background:#f1f5f9;border-radius:30px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.section-title .title-actions{display:flex;gap:6px;margin-left:auto}.book-card-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.book-card{background:#ffffff;border-radius:18px;padding:8px 12px;min-width:100px;text-align:center;font-size:.85rem;font-weight:500;font-family:'Courier New',monospace;box-shadow:0 2px 6px rgba(0,0,0,0.02);border:1px solid #e2e8f0;position:relative;display:inline-flex;align-items:center;gap:6px}.book-card.status-available{background:#dcfce7;border-color:#86efac;color:#14532d}.book-card.status-borrowed{background:#e2e8f0;border-color:#cbd5e1;color:#334155;text-decoration:line-through}.book-card.status-lost{background:#e2e8f0;border-color:#cbd5e1;color:#4b5563;text-decoration:line-through}.lost-star{font-size:1rem;margin-left:4px;color:#f59e0b}.borrow-count{font-size:.7rem;background:rgba(0,0,0,0.05);border-radius:20px;padding:2px 6px;font-weight:400}.edit-controls{display:flex;gap:4px;margin-left:auto}.edit-controls button{background:#e2e8f0;color:#1e293b;border:none;font-size:.7rem;padding:2px 8px;border-radius:20px;cursor:pointer}.edit-controls button:hover{background:#cbd5e1}.book-card.batch-selectable{cursor:default}.book-card .batch-checkbox{margin-right:4px;cursor:pointer}.pool-item{background:#f8fafc;border:1px dashed #94a3b8;padding:6px 12px;border-radius:30px;display:inline-flex;align-items:center;gap:6px;font-size:.8rem}.pool-item .add-btn{background:#3b82f6;color:white;border:none;border-radius:30px;padding:2px 10px;font-size:.7rem;cursor:pointer}.pool-item .add-btn:hover{background:#2563eb}.empty-msg{text-align:center;padding:20px;background:#f1f5f9;border-radius:32px;color:#475569;font-size:.9rem}.add-book-area{margin-top:20px;padding:12px;background:#f1f5f9;border-radius:28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.add-book-area input{flex:1;padding:8px 12px;border-radius:40px;border:1px solid #cbd5e1;font-family:monospace}footer{margin-top:28px;text-align:center;font-size:.7rem;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}.unsaved-badge{background:#fef3c7;color:#b45309;border-radius:40px;padding:4px 12px;font-size:.7rem;font-weight:bold}.space-indicator{font-size:.8rem;background:#e6f0ff;padding:4px 12px;border-radius:30px;display:inline-block;margin-left:8px}.space-warning{background:#fecaca;color:#991b1b}
-        /* 热力图样式 */
-        .heatmap-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;display:none;justify-content:center;align-items:center;padding:20px}.heatmap-card{background:white;border-radius:28px;max-width:95%;max-height:90%;width:1200px;padding:20px;overflow-y:auto;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);position:relative}.heatmap-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}.heatmap-header h2{margin:0;font-size:1.4rem}.heatmap-close{background:#ef4444;border:none;color:white;padding:6px 18px;border-radius:40px;font-size:.9rem;cursor:pointer}.heatmap-grid{display:flex;flex-direction:column;gap:16px}.heatmap-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.heatmap-row-label{font-weight:600;width:50px;font-size:.9rem;color:#1e293b}.heatmap-item{background:#e2e8f0;border-radius:12px;padding:6px 10px;min-width:80px;text-align:center;font-size:.7rem;font-weight:500;cursor:pointer;transition:transform .1s;border:1px solid transparent;flex:1 0 auto;max-width:120px}.heatmap-item:hover{transform:scale(1.05);border-color:#3b82f6}.heatmap-item .shelf-id{font-size:.65rem;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.heatmap-item .percent{font-size:.6rem;display:block;opacity:.8}.heatmap-legend{display:flex;align-items:center;gap:12px;margin-top:12px;justify-content:center;flex-wrap:wrap}.legend-gradient{width:200px;height:12px;border-radius:6px;background:linear-gradient(to right,#22c55e,#eab308,#ef4444)}.legend-labels{display:flex;justify-content:space-between;width:200px;font-size:.6rem;color:#475569}
-        /* 拍照识别相关 */
-        .photo-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:2000;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px}.photo-container{background:white;border-radius:28px;max-width:95%;max-height:95%;width:600px;padding:20px;overflow-y:auto;position:relative}.photo-container video{width:100%;border-radius:16px;background:black}.photo-container canvas{display:none}.photo-controls{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;justify-content:center}.photo-controls button{padding:8px 20px;border-radius:40px;border:none;font-weight:500;cursor:pointer}.photo-controls .capture-btn{background:#3b82f6;color:white}.photo-controls .close-photo-btn{background:#ef4444;color:white}.candidate-list{max-height:200px;overflow-y:auto;margin:12px 0;background:#f8fafc;padding:8px;border-radius:16px;border:1px solid #e2e8f0}.candidate-item{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;cursor:pointer}.candidate-item:hover{background:#e2e8f0}.candidate-item input[type="checkbox"]{width:18px;height:18px;cursor:pointer}.candidate-item .callno{font-family:monospace;font-size:.9rem}.candidate-item .status-badge{font-size:.7rem;padding:2px 8px;border-radius:30px;margin-left:auto}.status-badge.found{background:#dcfce7;color:#14532d}.status-badge.missing{background:#fecaca;color:#991b1b}.status-badge.unknown{background:#e2e8f0;color:#475569}.photo-progress{width:100%;height:6px;background:#e2e8f0;border-radius:3px;margin:8px 0;overflow:hidden}.photo-progress-bar{height:100%;width:0%;background:#3b82f6;transition:width .3s}
-        @media(max-width:700px){.heatmap-item{min-width:60px;padding:4px 6px}.heatmap-row-label{width:35px;font-size:.7rem}.heatmap-item .shelf-id{font-size:.55rem}.heatmap-card{padding:12px}.photo-container{padding:12px}}
+        *{box-sizing:border-box;user-select:none}body{font-family:'Segoe UI',sans-serif;background:#f5f7fa;margin:0;padding:20px;min-height:100vh;display:flex;justify-content:center;align-items:center}.container{max-width:1400px;width:100%;background:white;border-radius:28px;box-shadow:0 20px 35px -12px rgba(0,0,0,0.1);padding:24px 20px 32px}
+        h1{font-size:1.8rem;font-weight:600;color:#1e293b;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sub{color:#475569;border-left:3px solid #3b82f6;padding-left:12px;margin:0 0 20px 0;font-size:.9rem}
+        .upload-area{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:20px;padding:12px 20px;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+        button,.upload-label,.backup-btn,.reset-btn,.save-btn,.undo-btn,.revert-btn,.edit-btn,.heatmap-btn,.photo-btn,.space-btn{background:#3b82f6;color:white;padding:6px 16px;border-radius:40px;font-size:.8rem;font-weight:500;cursor:pointer;transition:background .2s;display:inline-block;border:none}
+        .save-btn{background:#10b981}.undo-btn{background:#f59e0b}.revert-btn{background:#8b5cf6}.edit-btn{background:#6366f1}.backup-btn{background:#334155}.reset-btn{background:#ef4444}.danger-btn{background:#ef4444}
+        button:hover,.upload-label:hover{filter:brightness(0.9)}input[type=file]{display:none}.file-info{font-size:.8rem;color:#334155;background:#eef2ff;padding:4px 12px;border-radius:30px}
+        .nav-bar{display:flex;justify-content:space-between;align-items:center;background:#f1f5f9;padding:10px 18px;border-radius:60px;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+        .shelf-title{font-size:1.3rem;font-weight:700;background:white;padding:4px 18px;border-radius:40px;color:#0f172a}
+        .nav-buttons{display:flex;gap:12px}.nav-btn{background:white;border:none;font-size:1.6rem;width:48px;height:48px;border-radius:40px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.08);transition:all .2s;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;color:#1e293b}
+        .nav-btn:hover:not(:disabled){background:#e2e8f0;transform:scale(.96)}.nav-btn:disabled{opacity:.4;cursor:not-allowed}
+        .stats{font-size:.85rem;background:#e6f0ff;padding:6px 16px;border-radius:30px;font-weight:500}
+        .jump-area{display:flex;gap:8px;align-items:center;background:white;padding:4px 12px;border-radius:40px}
+        .jump-area input{border:1px solid #cbd5e1;border-radius:30px;padding:6px 12px;width:140px;font-size:.8rem}
+        .books-grid{display:flex;flex-direction:column;gap:16px;margin-top:20px;max-height:70vh;overflow-y:auto;padding:8px 4px 12px}
+        .section-title{font-weight:600;font-size:1rem;color:#1e293b;margin:8px 0 4px 0;padding:4px 8px;background:#f1f5f9;border-radius:30px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .section-title .title-actions{display:flex;gap:6px;margin-left:auto}
+        .book-card-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+        .book-card{background:#fff;border-radius:18px;padding:8px 12px;min-width:130px;text-align:center;font-size:.85rem;font-weight:500;font-family:'Courier New',monospace;box-shadow:0 2px 6px rgba(0,0,0,0.02);border:1px solid #e2e8f0;display:inline-flex;align-items:center;gap:6px;position:relative}
+        .book-card.status-available{background:#dcfce7;border-color:#86efac;color:#14532d}
+        .book-card.status-borrowed{background:#e2e8f0;border-color:#cbd5e1;color:#334155;text-decoration:line-through}
+        .book-card.status-lost{background:#e2e8f0;border-color:#cbd5e1;color:#4b5563;text-decoration:line-through}
+        .lost-star{font-size:1rem;margin-left:4px;color:#f59e0b}
+        .borrow-count{font-size:.7rem;background:rgba(0,0,0,0.05);border-radius:20px;padding:2px 6px;font-weight:400}
+        .book-card .callno-click{cursor:pointer;padding:2px 4px;border-radius:8px;transition:background .1s}
+        .book-card .callno-click:hover{background:rgba(0,0,0,0.05)}
+        .book-card .title-edit{cursor:pointer;display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:2px 4px;transition:background .1s}
+        .book-card .title-edit:hover{background:rgba(0,0,0,0.05)}
+        .book-card .title-edit .edit-icon{font-size:.7rem;opacity:0.5}
+        .book-card .title-edit.empty .edit-icon{opacity:0.8}
+        .book-card .title-text{font-weight:400;font-size:.75rem;font-family:sans-serif;color:#475569;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .book-card .title-text.empty{color:#94a3b8;font-style:italic}
+        .book-card .batch-checkbox{margin-right:4px;cursor:pointer;width:16px;height:16px}
+        .book-card.batch-selectable{cursor:default}
+        .edit-controls{display:flex;gap:4px;margin-left:auto}
+        .edit-controls button{background:#e2e8f0;color:#1e293b;border:none;font-size:.7rem;padding:2px 8px;border-radius:20px;cursor:pointer}
+        .edit-controls button:hover{background:#cbd5e1}
+        .pool-item{background:#f8fafc;border:1px dashed #94a3b8;padding:6px 12px;border-radius:30px;display:inline-flex;align-items:center;gap:6px;font-size:.8rem}
+        .pool-item .add-btn{background:#3b82f6;color:white;border:none;border-radius:30px;padding:2px 10px;font-size:.7rem;cursor:pointer}
+        .empty-msg{text-align:center;padding:20px;background:#f1f5f9;border-radius:32px;color:#475569;font-size:.9rem}
+        .add-book-area{margin-top:20px;padding:12px;background:#f1f5f9;border-radius:28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+        .add-book-area input{flex:1;padding:8px 12px;border-radius:40px;border:1px solid #cbd5e1;font-family:monospace}
+        footer{margin-top:28px;text-align:center;font-size:.7rem;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+        .unsaved-badge{background:#fef3c7;color:#b45309;border-radius:40px;padding:4px 12px;font-size:.7rem;font-weight:bold}
+        .space-indicator{font-size:.8rem;background:#e6f0ff;padding:4px 12px;border-radius:30px;display:inline-block;margin-left:8px}
+        .space-warning{background:#fecaca;color:#991b1b}
+        .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:2000;display:none;justify-content:center;align-items:center;padding:20px}
+        .overlay-card{background:white;border-radius:28px;max-width:95%;max-height:95%;width:700px;padding:20px;overflow-y:auto;position:relative}
+        .overlay-card video{width:100%;border-radius:16px;background:#000}
+        .controls{display:flex;gap:12px;margin:12px 0;flex-wrap:wrap}
+        .controls button{padding:8px 20px;border-radius:40px;border:none;font-weight:500;cursor:pointer}
+        .capture-btn{background:#3b82f6;color:white}.close-btn{background:#ef4444;color:white}.save-btn{background:#10b981;color:white}
+        .measure-canvas-wrap{position:relative;display:inline-block;width:100%}
+        .measure-canvas-wrap canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #e2e8f0;cursor:crosshair}
+        .measure-hint{font-size:.8rem;color:#475569;padding:8px;background:#f1f5f9;border-radius:12px;margin:8px 0}
+        .result-box{background:#f1f5f9;padding:12px;border-radius:16px;margin:12px 0;font-size:.9rem}
+        .result-box .warning{color:#991b1b;font-weight:bold}
+        .heatmap-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;display:none;justify-content:center;align-items:center;padding:20px}
+        .heatmap-card{background:white;border-radius:28px;max-width:95%;max-height:90%;width:1200px;padding:20px;overflow-y:auto;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);position:relative}
+        .heatmap-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+        .heatmap-header h2{margin:0;font-size:1.4rem}
+        .heatmap-close{background:#ef4444;border:none;color:white;padding:6px 18px;border-radius:40px;font-size:.9rem;cursor:pointer}
+        .heatmap-grid{display:flex;flex-direction:column;gap:16px}
+        .heatmap-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+        .heatmap-row-label{font-weight:600;width:50px;font-size:.9rem;color:#1e293b}
+        .heatmap-item{background:#e2e8f0;border-radius:12px;padding:6px 10px;min-width:80px;text-align:center;font-size:.7rem;font-weight:500;cursor:pointer;transition:transform .1s;border:1px solid transparent;flex:1 0 auto;max-width:120px}
+        .heatmap-item:hover{transform:scale(1.05);border-color:#3b82f6}
+        .heatmap-item .shelf-id{font-size:.65rem;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .heatmap-item .percent{font-size:.6rem;display:block;opacity:.8}
+        .heatmap-legend{display:flex;align-items:center;gap:12px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+        .legend-gradient{width:200px;height:12px;border-radius:6px;background:linear-gradient(to right,#22c55e,#eab308,#ef4444)}
+        @media(max-width:700px){.heatmap-item{min-width:60px;padding:4px 6px}.heatmap-row-label{width:35px;font-size:.7rem}.heatmap-item .shelf-id{font-size:.55rem}.heatmap-card{padding:12px}.book-card{min-width:90px;padding:6px 8px;font-size:.75rem}}
     </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 <div class="container">
-    <h1>📚 我的书架地图 <span style="font-size:.9rem;">📸 拍照识别 + 空间规划</span></h1>
-    <div class="sub">✦ 上传Excel，支持拍照识别书脊索书号，一键同步到书架<br>
-        ✦ 设置书架长度和平均厚度，自动计算剩余空间</div>
+    <h1>📚 我的书架地图 <span style="font-size:.9rem;">📋 点击书名编辑</span></h1>
+    <div class="sub">✦ 点击索书号切换状态，点击书名编辑（无馆藏信息也可添加）</div>
+
     <div class="upload-area">
-        <label class="upload-label" for="excelInput">📂 上传Excel</label>
+        <label class="upload-label" for="excelInput">📂 上传书架范围</label>
         <input type="file" id="excelInput" accept=".xlsx,.xls">
+        <label class="upload-label" for="catalogInput" style="background:#8b5cf6;">📂 导入馆藏清单</label>
+        <input type="file" id="catalogInput" accept=".xlsx,.xls,.csv">
+        <button id="syncAllBtn" class="save-btn" style="background:#8b5cf6;">📥 一键同步所有书架</button>
+        <button id="saveAllBtn" class="save-btn" style="background:#10b981;">💾 一键全部保存</button>
         <button id="saveCurrentShelfBtn" class="save-btn">💾 保存当前排</button>
         <button id="undoLastBtn" class="undo-btn">↩️ 撤销上一步</button>
         <button id="revertShelfBtn" class="revert-btn">🔄 恢复当前排</button>
         <button id="editModeBtn" class="edit-btn">✏️ 编辑当前排</button>
         <button id="heatmapBtn" class="heatmap-btn">📊 热力图</button>
-        <button id="photoBtn" class="photo-btn">📸 拍书脊</button>
-        <button id="spaceSettingsBtn" class="space-btn">📏 空间设置</button>
+        <button id="photoMeasureBtn" class="photo-btn">📸 拍照测距</button>
         <button id="exportStatusBtn" class="backup-btn">📤 导出备份</button>
         <label class="backup-btn import" for="importStatusBackupInput">📂 导入备份</label>
         <input type="file" id="importStatusBackupInput" accept=".json">
         <button id="resetDemoBtn" class="reset-btn">🔄 重置示例</button>
         <div class="file-info" id="fileStatus">未上传文件，使用示例数据</div>
     </div>
+
     <div class="nav-bar">
         <div class="shelf-title" id="currentShelfLabel">📖 示例书架</div>
         <div class="nav-buttons">
@@ -47,16 +115,28 @@
         <div class="jump-area"><input type="text" id="searchInput" placeholder="索书号"><button id="searchBtn" class="save-btn" style="background:#3b82f6;">检索</button></div>
         <div id="unsavedIndicator" class="unsaved-badge" style="display:none;">⚠️ 未保存修改</div>
     </div>
+
+    <div id="batchActions" style="display:none;background:#f8fafc;border-radius:40px;padding:8px 16px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span style="font-weight:500;">批量操作：</span>
+        <button id="batchAvailable" class="save-btn" style="padding:2px 12px;font-size:.7rem;">✅ 在架</button>
+        <button id="batchBorrowed" class="backup-btn" style="padding:2px 12px;font-size:.7rem;">📤 借出</button>
+        <button id="batchLost" class="danger-btn" style="padding:2px 12px;font-size:.7rem;">⭐ 丢失</button>
+        <button id="batchDelete" class="reset-btn" style="padding:2px 12px;font-size:.7rem;">🗑️ 删除</button>
+        <span style="font-size:.7rem;color:#475569;margin-left:8px;">选中 <span id="selectedCount">0</span> 本</span>
+        <button id="clearSelection" class="backup-btn" style="padding:2px 12px;font-size:.7rem;">取消选择</button>
+    </div>
+
     <div id="booksContainer" class="books-grid"><div class="empty-msg">等待加载数据...</div></div>
+
     <div id="addBookArea" style="display:none;" class="add-book-area">
         <input type="text" id="newCallNumberInput" placeholder="输入新索书号，例如 I561.45/23">
         <button id="addBookBtn" class="save-btn">➕ 添加图书</button>
         <button id="exitEditModeBtn" class="backup-btn">退出编辑</button>
     </div>
-    <footer><span>📌 编辑模式下可增删/移动图书，完成后须手动保存</span><span>⬆️ ⬇️ 键盘翻页 | 🔍 检索 | 🚀 跳转 | 📊 热力图 | 📸 拍照识别</span></footer>
+
+    <footer><span>📌 点击索书号切换状态，点击书名编辑</span><span>⬆️ ⬇️ 键盘翻页 | 🔍 检索 | 📊 热力图 | 📸 拍照测距</span></footer>
 </div>
 
-<!-- 热力图弹出层 -->
 <div class="heatmap-overlay" id="heatmapOverlay">
     <div class="heatmap-card">
         <div class="heatmap-header"><h2>📊 书架占用热力图</h2><button class="heatmap-close" id="closeHeatmapBtn">✖ 关闭</button></div>
@@ -65,639 +145,858 @@
     </div>
 </div>
 
-<!-- 拍照识别弹出层 -->
-<div class="photo-overlay" id="photoOverlay">
-    <div class="photo-container">
-        <h3 style="margin:0 0 8px 0;">📸 拍书脊识别索书号</h3>
-        <p style="font-size:.8rem;color:#475569;margin:0 0 8px 0;">对准一排书脊，拍清晰照片（建议一次拍5-10本）</p>
-        <video id="video" autoplay playsinline></video>
-        <canvas id="canvas" style="display:none;"></canvas>
-        <div class="photo-progress"><div class="photo-progress-bar" id="photoProgressBar"></div></div>
-        <div id="candidateArea" style="display:none;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;">
-                <span>识别到的索书号候选：</span>
-                <div><button id="selectAllCandidates" class="save-btn" style="padding:2px 12px;font-size:.7rem;">全选</button><button id="deselectAllCandidates" class="backup-btn" style="padding:2px 12px;font-size:.7rem;">取消全选</button></div>
-            </div>
-            <div class="candidate-list" id="candidateList"></div>
-            <div style="display:flex;gap:8px;margin:8px 0;">
-                <input type="text" id="manualAddCall" placeholder="手动添加索书号（如 I561.45/22）" style="flex:1;padding:6px 12px;border-radius:30px;border:1px solid #cbd5e1;">
-                <button id="manualAddBtn" class="add-btn" style="padding:4px 16px;">➕ 添加</button>
-            </div>
+<div class="overlay" id="measureOverlay">
+    <div class="overlay-card">
+        <h3 style="margin:0 0 8px 0;">📸 拍照测量书架占用</h3>
+        <p style="font-size:.8rem;color:#475569;margin:0 0 8px 0;">1. 拍书架 → 2. 点击左/右边缘 → 3. 输入总长 → 4. 点击书堆左/右边缘 → 自动计算</p>
+        <video id="measureVideo" autoplay playsinline></video>
+        <div class="measure-canvas-wrap" id="measureCanvasWrap" style="display:none;"><canvas id="measureCanvas"></canvas></div>
+        <div class="measure-hint" id="measureHint">点击「拍照」后，在照片上依次操作：先点书架左边缘 → 再点右边缘 → 输入总长度 → 再点书堆左右边缘</div>
+        <div id="measureResult" class="result-box" style="display:none;"></div>
+        <div class="controls">
+            <button class="capture-btn" id="measureCaptureBtn">📷 拍照</button>
+            <button class="save-btn" id="measureApplyBtn" style="display:none;">✅ 应用到当前书架</button>
+            <button class="close-btn" id="measureCloseBtn">✖ 关闭</button>
         </div>
-        <div class="photo-controls">
-            <button class="capture-btn" id="captureBtn">📷 拍照识别</button>
-            <button class="close-photo-btn" id="closePhotoBtn">✖ 关闭</button>
-            <button class="save-btn" id="syncPhotoBtn" style="display:none;">✅ 同步到书架</button>
-        </div>
-    </div>
-</div>
-
-<!-- 空间设置弹出层 -->
-<div class="heatmap-overlay" id="spaceSettingsOverlay" style="display:none;">
-    <div class="heatmap-card" style="max-width:500px;">
-        <div class="heatmap-header"><h2>📏 书架空间设置</h2><button class="heatmap-close" id="closeSpaceSettingsBtn">✖ 关闭</button></div>
-        <div style="margin:12px 0;">
-            <label style="display:block;margin:8px 0;">总长度 (cm)：<input type="number" id="shelfLength" step="1" style="width:80px;padding:4px 8px;border-radius:30px;border:1px solid #cbd5e1;"></label>
-            <label style="display:block;margin:8px 0;">平均厚度 (cm/本)：<input type="number" id="avgThickness" step="0.1" style="width:80px;padding:4px 8px;border-radius:30px;border:1px solid #cbd5e1;"></label>
-            <button id="saveSpaceSettingsBtn" class="save-btn" style="margin-top:8px;">保存设置</button>
-        </div>
-        <div id="spaceInfo" style="background:#f1f5f9;padding:12px;border-radius:16px;font-size:.9rem;"></div>
     </div>
 </div>
 
 <script>
-    // ---------- 全局变量 ----------
-    let shelves = [];
-    let currentIndex = 0;
-    let editMode = false;
-    let batchMode = false;
-    let selectedBatch = new Set();
-    const STORAGE_SHELVES_KEY = "bookshelf_shelves_v8";
-    const STORAGE_BOOK_DATA_KEY = "bookshelf_bookData_v8";
-    const STORAGE_SPACE_KEY = "bookshelf_space_settings";
-    let pendingShelf = null;
-    let pendingData = new Map();
-    let hasUnsaved = false;
-    let undoStack = [];
-    // 空间设置
-    let spaceSettings = { length: 90, avgThickness: 1.8 }; // 默认
+// ---------- 全局变量 ----------
+let shelves = [];
+let currentIndex = 0;
+let editMode = false;
+let selectedBooks = new Set();
+const STORAGE_SHELVES_KEY = "bookshelf_shelves_v16";
+const STORAGE_BOOK_DATA_KEY = "bookshelf_bookData_v16";
+const STORAGE_SPACE_KEY = "bookshelf_space_v16";
+const STORAGE_CATALOG_KEY = "bookshelf_catalog_v16";
+let pendingData = new Map();
+let hasUnsaved = false;
+let undoStack = [];
+let spaceSettings = { length: 90, avgThickness: 1.8 };
+let catalogData = [];
 
-    // ---------- 工具函数 ----------
-    function naturalCompare(a,b){ const r=/(\d+)|(\D+)/g; const A=a.match(r)||[], B=b.match(r)||[]; for(let i=0;i<Math.min(A.length,B.length);i++){ const aNum=parseInt(A[i],10), bNum=parseInt(B[i],10); if(!isNaN(aNum)&&!isNaN(bNum)){ if(aNum!==bNum) return aNum-bNum; }else{ if(A[i]!==B[i]) return A[i]<B[i]?-1:1; } } return A.length-B.length; }
-    function sortShelves(arr){ return arr.slice().sort((a,b)=>{ const n1=parseInt(a.physicalRow,10)||0, n2=parseInt(b.physicalRow,10)||0; if(n1!==n2) return n1-n2; const id1=a.id.split(' ').pop()||a.id, id2=b.id.split(' ').pop()||b.id; return naturalCompare(id1,id2); }); }
-    function isBlank(s){ if(!s) return true; const t=String(s).trim().toLowerCase(); return t===""||t==="空"||t==="null"||t==="none"; }
-    function buildCallNumber(class1,class2,suffix){ if(suffix&&suffix.includes('/')) return suffix; let p=class1; if(class2&&class2.trim()!=="") p+=class2; p+="/"; return p+suffix; }
-    function generateBookListFlexFromRange(startCall,endCall){
-        function parse(c){ const idx=c.lastIndexOf('/'); if(idx===-1) return {prefix:c+'/',num:NaN}; const p=c.substring(0,idx+1); const n=parseInt(c.substring(idx+1),10); return {prefix:p,num:isNaN(n)?NaN:n}; }
-        const s=parse(startCall), e=parse(endCall);
-        if(s.prefix===e.prefix && !isNaN(s.num) && !isNaN(e.num) && s.num<=e.num){
-            const list=[]; for(let i=s.num;i<=e.num;i++) list.push(s.prefix+i); return list;
-        }else{
-            const list=[startCall]; if(endCall!==startCall) list.push(endCall); return list;
+// ---------- 工具函数 ----------
+function naturalCompare(a,b){ const r=/(\d+)|(\D+)/g; const A=a.match(r)||[], B=b.match(r)||[]; for(let i=0;i<Math.min(A.length,B.length);i++){ const aNum=parseInt(A[i],10), bNum=parseInt(B[i],10); if(!isNaN(aNum)&&!isNaN(bNum)){ if(aNum!==bNum) return aNum-bNum; }else{ if(A[i]!==B[i]) return A[i]<B[i]?-1:1; } } return A.length-B.length; }
+function sortShelves(arr){ return arr.slice().sort((a,b)=>{ const n1=parseInt(a.physicalRow,10)||0, n2=parseInt(b.physicalRow,10)||0; if(n1!==n2) return n1-n2; const id1=a.id.split(' ').pop()||a.id, id2=b.id.split(' ').pop()||b.id; return naturalCompare(id1,id2); }); }
+function isBlank(s){ if(!s) return true; const t=String(s).trim().toLowerCase(); return t===""||t==="空"||t==="null"||t==="none"; }
+function buildCallNumber(class1,class2,suffix){ if(suffix&&suffix.includes('/')) return suffix; let p=class1; if(class2&&class2.trim()!=="") p+=class2; p+="/"; return p+suffix; }
+function generateBookListFlexFromRange(startCall,endCall){
+    function parse(c){ const idx=c.lastIndexOf('/'); if(idx===-1) return {prefix:c+'/',num:NaN}; const p=c.substring(0,idx+1); const n=parseInt(c.substring(idx+1),10); return {prefix:p,num:isNaN(n)?NaN:n}; }
+    const s=parse(startCall), e=parse(endCall);
+    if(s.prefix===e.prefix && !isNaN(s.num) && !isNaN(e.num) && s.num<=e.num){
+        const list=[]; for(let i=s.num;i<=e.num;i++) list.push(s.prefix+i); return list;
+    }else{
+        const list=[startCall]; if(endCall!==startCall) list.push(endCall); return list;
+    }
+}
+function loadShelvesFromLocal(){
+    const s=localStorage.getItem(STORAGE_SHELVES_KEY);
+    if(s){
+        try{
+            const p=JSON.parse(s);
+            if(Array.isArray(p)&&p.length){
+                shelves=p.map(item=>{
+                    if(!item.titleMap) item.titleMap={};
+                    return item;
+                });
+                shelves=sortShelves(shelves);
+                return true;
+            }
+        }catch(e){}
+    }
+    return false;
+}
+function saveShelvesToLocal(){
+    if(shelves.length){
+        const toStore=shelves.map(s=>({
+            id:s.id,
+            start:s.start,
+            end:s.end,
+            bookList:s.bookList,
+            physicalRow:s.physicalRow,
+            titleMap:s.titleMap || {}
+        }));
+        localStorage.setItem(STORAGE_SHELVES_KEY,JSON.stringify(toStore));
+    }else{
+        localStorage.removeItem(STORAGE_SHELVES_KEY);
+    }
+}
+function loadBookDataMap(){ const s=localStorage.getItem(STORAGE_BOOK_DATA_KEY); if(!s) return new Map(); try{ const o=JSON.parse(s); return new Map(Object.entries(o)); }catch(e){ return new Map(); } }
+function saveBookDataMap(map){ const o=Object.fromEntries(map); localStorage.setItem(STORAGE_BOOK_DATA_KEY,JSON.stringify(o)); }
+function getFinalBookData(shelfId,call){ const key=`${shelfId}|${call}`; if(pendingData.has(key)) return {...pendingData.get(key)}; const map=loadBookDataMap(); const ex=map.get(key); if(ex) return {status:ex.status, borrowCount:ex.borrowCount}; return {status:'available', borrowCount:0}; }
+function setBookData(shelfId,call,status,count){ const key=`${shelfId}|${call}`; pendingData.set(key,{status,borrowCount:count}); hasUnsaved=true; document.getElementById('unsavedIndicator').style.display='inline-block'; }
+function getCurrentBookList(){ if(shelves[currentIndex]) return shelves[currentIndex].bookList; return []; }
+function getCurrentPool(){ const shelf=shelves[currentIndex]; if(!shelf) return []; if(shelf.start && shelf.end){ return generateBookListFlexFromRange(shelf.start, shelf.end); } return []; }
+function loadSpaceSettings(){ const s=localStorage.getItem(STORAGE_SPACE_KEY); if(s){ try{ const p=JSON.parse(s); spaceSettings=p; }catch(e){} } }
+function saveSpaceSettings(){ localStorage.setItem(STORAGE_SPACE_KEY,JSON.stringify(spaceSettings)); }
+
+// ---------- 馆藏导入 ----------
+function loadCatalogFromFile(file){
+    const reader = new FileReader();
+    reader.onload = function(e){
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, {type:'array'});
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(firstSheet);
+        if(!rows || rows.length === 0){
+            alert("馆藏清单为空或格式不正确");
+            return;
+        }
+        const headers = Object.keys(rows[0]);
+        let callnoCol, titleCol, totalCol, availCol, locCol, barcodeCol;
+        for(let h of headers){
+            const low = h.toLowerCase();
+            if(low.includes('索书号') || low.includes('callno') || low.includes('call number')) callnoCol = h;
+            else if(low.includes('书名') || low.includes('title')) titleCol = h;
+            else if(low.includes('馆藏总数') || low.includes('total')) totalCol = h;
+            else if(low.includes('可借数') || low.includes('available')) availCol = h;
+            else if(low.includes('馆藏地') || low.includes('location')) locCol = h;
+            else if(low.includes('条码') || low.includes('barcode')) barcodeCol = h;
+        }
+        if(!callnoCol){
+            alert("未找到索书号列，请确保列名包含'索书号'或'callno'");
+            return;
+        }
+        catalogData = rows.map(row => {
+            let item = {
+                callno: String(row[callnoCol] || '').trim(),
+                title: titleCol ? String(row[titleCol] || '').trim() : '',
+                total: totalCol ? parseInt(row[totalCol]) || 0 : 0,
+                available: availCol ? parseInt(row[availCol]) || 0 : 0,
+                location: locCol ? String(row[locCol] || '').trim() : '',
+                barcode: barcodeCol ? String(row[barcodeCol] || '').trim() : ''
+            };
+            return item;
+        }).filter(item => item.callno);
+        localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(catalogData));
+        if(shelves.length) matchCatalogToShelves();
+        alert(`成功导入 ${catalogData.length} 条馆藏记录`);
+        renderCurrentShelf();
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+function matchCatalogToShelves(){
+    for(let shelf of shelves){
+        if(!shelf.titleMap) shelf.titleMap = {};
+        if(shelf.bookList){
+            for(let call of shelf.bookList){
+                if(shelf.titleMap[call] && shelf.titleMap[call] !== '无馆藏信息') continue;
+                const found = catalogData.find(item => item.callno === call);
+                shelf.titleMap[call] = found ? found.title : '无馆藏信息';
+            }
         }
     }
+}
 
-    // ---------- 持久化 ----------
-    function loadShelvesFromLocal(){ const s=localStorage.getItem(STORAGE_SHELVES_KEY); if(s){ try{ const p=JSON.parse(s); if(Array.isArray(p)&&p.length){ shelves=sortShelves(p); return true; } }catch(e){} } return false; }
-    function saveShelvesToLocal(){ if(shelves.length){ const toStore=shelves.map(s=>({id:s.id,start:s.start,end:s.end,bookList:s.bookList,physicalRow:s.physicalRow})); localStorage.setItem(STORAGE_SHELVES_KEY,JSON.stringify(toStore)); }else{ localStorage.removeItem(STORAGE_SHELVES_KEY); } }
-    function loadBookDataMap(){ const s=localStorage.getItem(STORAGE_BOOK_DATA_KEY); if(!s) return new Map(); try{ const o=JSON.parse(s); return new Map(Object.entries(o)); }catch(e){ return new Map(); } }
-    function saveBookDataMap(map){ const o=Object.fromEntries(map); localStorage.setItem(STORAGE_BOOK_DATA_KEY,JSON.stringify(o)); }
-    function getFinalBookData(shelfId,call){ const key=`${shelfId}|${call}`; if(pendingData.has(key)) return {...pendingData.get(key)}; const map=loadBookDataMap(); const ex=map.get(key); if(ex) return {status:ex.status, borrowCount:ex.borrowCount}; return {status:'available', borrowCount:0}; }
-    function setBookData(shelfId,call,status,count){ const key=`${shelfId}|${call}`; pendingData.set(key,{status,borrowCount:count}); hasUnsaved=true; document.getElementById('unsavedIndicator').style.display='inline-block'; }
-    function getCurrentBookList(){ if(editMode && pendingShelf!==null) return pendingShelf; if(shelves[currentIndex]) return shelves[currentIndex].bookList; return []; }
-    function getCurrentPool(){ const shelf=shelves[currentIndex]; if(!shelf) return []; if(shelf.start && shelf.end){ return generateBookListFlexFromRange(shelf.start, shelf.end); } return []; }
-
-    // 空间设置存储
-    function loadSpaceSettings(){ const s=localStorage.getItem(STORAGE_SPACE_KEY); if(s){ try{ const p=JSON.parse(s); spaceSettings=p; }catch(e){} } }
-    function saveSpaceSettings(){ localStorage.setItem(STORAGE_SPACE_KEY,JSON.stringify(spaceSettings)); }
-
-    // ---------- 核心操作 ----------
-    function saveCurrentShelfChanges(){ const shelf=shelves[currentIndex]; if(!shelf) return false; let changed=false; if(editMode && pendingShelf!==null){ shelf.bookList=[...pendingShelf]; if(shelf.bookList.length){ shelf.start=shelf.bookList[0]; shelf.end=shelf.bookList[shelf.bookList.length-1]; }else{ shelf.start=""; shelf.end=""; } changed=true; } const persistentMap=loadBookDataMap(); for(let [key,data] of pendingData.entries()){ if(key.startsWith(shelf.id+'|')){ persistentMap.set(key,{status:data.status, borrowCount:data.borrowCount}); changed=true; } } if(changed){ saveBookDataMap(persistentMap); saveShelvesToLocal(); for(let [key,_] of pendingData.entries()){ if(key.startsWith(shelf.id+'|')) pendingData.delete(key); } if(editMode) pendingShelf=null; hasUnsaved=false; undoStack=[]; document.getElementById('unsavedIndicator').style.display='none'; alert("当前书架已保存"); renderCurrentShelf(); return true; }else{ alert("没有未保存的修改"); return false; } }
-    function revertCurrentShelf(){ if(!hasUnsaved && !editMode){ alert("没有未保存的修改"); return; } const shelf=shelves[currentIndex]; if(!shelf) return; for(let [key,_] of pendingData.entries()){ if(key.startsWith(shelf.id+'|')) pendingData.delete(key); } if(editMode) pendingShelf=null; hasUnsaved=false; undoStack=[]; document.getElementById('unsavedIndicator').style.display='none'; renderCurrentShelf(); alert("已恢复至上一次保存的状态"); }
-    function undoLastStatus(){ if(undoStack.length===0){ alert("没有可撤销的状态操作"); return; } const last=undoStack.pop(); const {key, oldStatus, oldCount}=last; const shelfId=key.split('|')[0]; if(shelfId!==shelves[currentIndex]?.id){ undoStack=[]; alert("历史记录已失效"); return; } pendingData.set(key,{status:oldStatus, borrowCount:oldCount}); hasUnsaved=true; document.getElementById('unsavedIndicator').style.display='inline-block'; renderCurrentShelf(); }
-    function changeShelf(newIndex, skipUnsaved=false){ if(newIndex===currentIndex) return; if(!skipUnsaved && hasUnsaved){ const choice=confirm("当前排有未保存的修改，是否保存后再切换？\n“确定”保存并切换，“取消”放弃修改并切换。"); if(choice) saveCurrentShelfChanges(); else revertCurrentShelf(); } currentIndex=newIndex; if(editMode){ editMode=false; pendingShelf=null; document.getElementById('addBookArea').style.display='none'; document.getElementById('editModeBtn').style.display='inline-block'; } if(batchMode){ batchMode=false; selectedBatch.clear(); } renderCurrentShelf(); }
-
-    // 添加/移除/批量删除
-    function addBookToShelf(call){ const currentList=getCurrentBookList(); if(currentList.includes(call)) return; pendingShelf.push(call); hasUnsaved=true; document.getElementById('unsavedIndicator').style.display='inline-block'; renderCurrentShelf(); }
-    function removeBookFromShelf(index){ const currentList=getCurrentBookList(); const call=currentList[index]; if(!confirm(`确定移除 ${call} 吗？`)) return; pendingShelf.splice(index,1); hasUnsaved=true; document.getElementById('unsavedIndicator').style.display='inline-block'; const shelf=shelves[currentIndex]; const key=`${shelf.id}|${call}`; pendingData.delete(key); renderCurrentShelf(); }
-    function batchDeleteBooks(){ if(selectedBatch.size===0){ alert("请先选择要删除的图书"); return; } const currentList=getCurrentBookList(); const indices=[...selectedBatch].sort((a,b)=>b-a); const deletedCalls=[]; for(let idx of indices){ deletedCalls.push(currentList[idx]); } if(!confirm(`确定删除 ${deletedCalls.length} 本图书吗？`)) return; for(let idx of indices){ pendingShelf.splice(idx,1); } const shelf=shelves[currentIndex]; for(let call of deletedCalls){ const key=`${shelf.id}|${call}`; pendingData.delete(key); } hasUnsaved=true; document.getElementById('unsavedIndicator').style.display='inline-block'; batchMode=false; selectedBatch.clear(); renderCurrentShelf(); }
-    function cancelBatchMode(){ batchMode=false; selectedBatch.clear(); renderCurrentShelf(); }
-    function toggleBatchSelect(index){ if(selectedBatch.has(index)) selectedBatch.delete(index); else selectedBatch.add(index); renderCurrentShelf(); }
-    function handleBookClick(call,currentStatus,currentCount){ if(editMode) return; let newStatus,newCount=currentCount; if(currentStatus==='available'){ newStatus='borrowed'; newCount=currentCount+1; }else if(currentStatus==='borrowed'){ newStatus='lost'; }else{ newStatus='available'; } const shelf=shelves[currentIndex]; const key=`${shelf.id}|${call}`; undoStack.push({key, oldStatus:currentStatus, oldCount:currentCount, newStatus, newCount}); setBookData(shelf.id, call, newStatus, newCount); renderCurrentShelf(); }
-
-    // ---------- 渲染书架视图 ----------
-    function renderCurrentShelf(){
-        const container=document.getElementById('booksContainer');
-        const shelfLabel=document.getElementById('currentShelfLabel');
-        const pageStats=document.getElementById('pageStats');
-        const prevBtn=document.getElementById('prevBtn'), nextBtn=document.getElementById('nextBtn');
-        const editBtn=document.getElementById('editModeBtn');
-        if(!shelves.length){ container.innerHTML='<div class="empty-msg">📭 暂无数据，请上传Excel或重置示例</div>'; shelfLabel.innerText='📭 无数据'; pageStats.innerText='0 / 0'; prevBtn.disabled=true; nextBtn.disabled=true; editBtn.style.display='none'; document.getElementById('addBookArea').style.display='none'; return; }
-        const shelf=shelves[currentIndex];
-        // 计算空间信息
-        const length = spaceSettings.length || 90;
-        const avgThick = spaceSettings.avgThickness || 1.8;
-        const count = shelf.bookList.length;
-        const used = count * avgThick;
-        const remaining = length - used;
-        const pct = length>0 ? Math.min((used/length)*100,100) : 0;
-        const spaceClass = remaining < 5 ? 'space-warning' : '';
-        shelfLabel.innerText = `📚 ${shelf.id}  (${shelf.start||'空'} ～ ${shelf.end||'空'})`;
-        pageStats.innerText = `第 ${currentIndex+1} / ${shelves.length} 格`;
-        prevBtn.disabled=(currentIndex===0); nextBtn.disabled=(currentIndex===shelves.length-1);
-        editBtn.style.display=editMode?'none':'inline-block';
-        const bookList=getCurrentBookList();
-        let pool=getCurrentPool();
-        let html='';
-        // 空间信息条
-        html+=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;padding:8px 12px;background:#f1f5f9;border-radius:40px;">
-            <span>📏 已用 ${used.toFixed(1)} cm / 总 ${length} cm</span>
-            <span class="space-indicator ${spaceClass}">${pct.toFixed(0)}% 占用</span>
-            <span style="color:${remaining<5?'#991b1b':'#14532d'};">剩余 ${remaining.toFixed(1)} cm</span>
-            <button id="quickSpaceBtn" style="background:#f59e0b;border:none;border-radius:30px;padding:2px 12px;font-size:.7rem;cursor:pointer;">调整</button>
-        </div>`;
-        // 已上架区域
-        html+=`<div class="section-title">📖 已上架图书 (${bookList.length})`;
-        if(editMode && !batchMode){
-            html+=`<div class="title-actions"><button id="batchDeleteBtn" class="danger-btn" style="padding:2px 12px;font-size:.7rem;">🗑️ 批量删除</button></div>`;
-        }else if(editMode && batchMode){
-            html+=`<div class="title-actions"><button id="confirmBatchDeleteBtn" class="danger-btn" style="padding:2px 12px;font-size:.7rem;">✅ 确认删除 (${selectedBatch.size})</button><button id="cancelBatchBtn" class="backup-btn" style="padding:2px 12px;font-size:.7rem;">取消</button></div>`;
+// ---------- 一键同步 ----------
+function syncAllShelves(){
+    if(!catalogData.length){
+        alert("请先导入馆藏清单");
+        return;
+    }
+    let totalBooks = 0;
+    for(let shelf of shelves){
+        const pool = generateBookListFlexFromRange(shelf.start, shelf.end);
+        shelf.bookList = pool;
+        totalBooks += pool.length;
+        if(!shelf.titleMap) shelf.titleMap = {};
+        for(let call of pool){
+            if(shelf.titleMap[call] && shelf.titleMap[call] !== '无馆藏信息') continue;
+            const found = catalogData.find(item => item.callno === call);
+            shelf.titleMap[call] = found ? found.title : '无馆藏信息';
         }
-        html+=`</div><div class="book-card-list">`;
-        if(bookList.length===0){
-            html+=`<span style="color:#94a3b8;font-size:.9rem;">暂无图书</span>`;
-        }else{
-            for(let i=0;i<bookList.length;i++){
-                const call=bookList[i];
-                const {status, borrowCount}=getFinalBookData(shelf.id, call);
-                let cls=`book-card status-${status}`;
-                let inner='';
-                if(editMode && batchMode){
-                    cls+=' batch-selectable';
-                    const checked=selectedBatch.has(i)?'checked':'';
-                    inner+=`<input type="checkbox" class="batch-checkbox" data-index="${i}" ${checked}>`;
-                }
-                inner+=`<span>${call}</span>`;
-                if(borrowCount>0) inner+=`<span class="borrow-count">📖 ${borrowCount}</span>`;
-                if(status==='lost') inner+=`<span class="lost-star">⭐</span>`;
-                if(editMode && !batchMode){
-                    inner+=`<div class="edit-controls"><button class="remove-book" data-index="${i}">✖️</button></div>`;
-                }
-                html+=`<div class="${cls}" data-call="${call}" data-index="${i}">${inner}</div>`;
+        for(let key of pendingData.keys()){
+            if(key.startsWith(shelf.id+'|')){
+                pendingData.delete(key);
             }
         }
-        html+=`</div>`;
-        // 池子
-        html+=`<div class="section-title">📦 可选索书号池 (${pool.length})</div><div class="book-card-list" style="gap:6px;">`;
-        if(pool.length===0){
-            html+=`<span style="color:#94a3b8;font-size:.9rem;">无可用范围</span>`;
-        }else{
-            for(let call of pool){
-                const isInShelf=bookList.includes(call);
-                html+=`<div class="pool-item">${call}`;
-                if(editMode && !batchMode && !isInShelf){
-                    html+=`<button class="add-btn" data-call="${call}">＋</button>`;
-                }else if(isInShelf){
-                    html+=`<span style="color:#10b981;font-size:.8rem;margin-left:4px;">✓</span>`;
-                }
-                html+=`</div>`;
-            }
+    }
+    pendingData.clear();
+    hasUnsaved = true;
+    document.getElementById('unsavedIndicator').style.display='inline-block';
+    renderCurrentShelf();
+    alert(`✅ 已同步所有书架，共 ${totalBooks} 本书。请点击「一键全部保存」永久保存。`);
+}
+
+// ---------- 保存与恢复 ----------
+function saveAllData(){
+    const persistentMap = loadBookDataMap();
+    for(let [key, data] of pendingData.entries()){
+        persistentMap.set(key, {status: data.status, borrowCount: data.borrowCount});
+    }
+    saveShelvesToLocal();
+    saveBookDataMap(persistentMap);
+    saveSpaceSettings();
+    localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(catalogData));
+    pendingData.clear();
+    hasUnsaved = false;
+    undoStack = [];
+    document.getElementById('unsavedIndicator').style.display='none';
+    alert("✅ 所有数据已永久保存到本地浏览器。");
+    renderCurrentShelf();
+}
+
+function saveCurrentShelfChanges(){
+    const shelf = shelves[currentIndex];
+    if(!shelf) return false;
+    const persistentMap = loadBookDataMap();
+    let changed = false;
+    for(let [key, data] of pendingData.entries()){
+        if(key.startsWith(shelf.id+'|')){
+            persistentMap.set(key, {status: data.status, borrowCount: data.borrowCount});
+            changed = true;
         }
-        html+=`</div>`;
-        container.innerHTML=html;
-        // 事件绑定
-        if(!editMode){
-            container.querySelectorAll('.book-card:not(.batch-selectable)').forEach(el=>{
-                const call=el.dataset.call;
-                if(!call) return;
-                const {status, borrowCount}=getFinalBookData(shelf.id, call);
-                el.addEventListener('click', ()=>{
-                    handleBookClick(call, status, borrowCount);
-                });
+    }
+    if(changed){
+        saveBookDataMap(persistentMap);
+        for(let key of pendingData.keys()){
+            if(key.startsWith(shelf.id+'|')) pendingData.delete(key);
+        }
+        hasUnsaved = false;
+        document.getElementById('unsavedIndicator').style.display='none';
+        alert("当前书架已保存");
+        renderCurrentShelf();
+        return true;
+    } else {
+        alert("没有未保存的修改");
+        return false;
+    }
+}
+
+function revertCurrentShelf(){
+    if(!hasUnsaved && !editMode){
+        alert("没有未保存的修改");
+        return;
+    }
+    const shelf = shelves[currentIndex];
+    if(!shelf) return;
+    for(let key of pendingData.keys()){
+        if(key.startsWith(shelf.id+'|')) pendingData.delete(key);
+    }
+    hasUnsaved = false;
+    undoStack = [];
+    document.getElementById('unsavedIndicator').style.display='none';
+    renderCurrentShelf();
+    alert("已恢复至上一次保存的状态");
+}
+
+function undoLastStatus(){
+    if(undoStack.length===0){
+        alert("没有可撤销的状态操作");
+        return;
+    }
+    const last = undoStack.pop();
+    const {key, oldStatus, oldCount} = last;
+    const shelfId = key.split('|')[0];
+    if(shelfId !== shelves[currentIndex]?.id){
+        undoStack = [];
+        alert("历史记录已失效");
+        return;
+    }
+    pendingData.set(key, {status: oldStatus, borrowCount: oldCount});
+    hasUnsaved = true;
+    document.getElementById('unsavedIndicator').style.display='inline-block';
+    renderCurrentShelf();
+}
+
+// ---------- 状态切换 ----------
+function handleBookClick(call, currentStatus, currentCount){
+    if(editMode) return;
+    let newStatus, newCount = currentCount;
+    if(currentStatus === 'available'){
+        newStatus = 'borrowed';
+        newCount = currentCount + 1;
+    } else if(currentStatus === 'borrowed'){
+        newStatus = 'lost';
+    } else {
+        newStatus = 'available';
+    }
+    const shelf = shelves[currentIndex];
+    const key = `${shelf.id}|${call}`;
+    undoStack.push({key, oldStatus: currentStatus, oldCount: currentCount, newStatus, newCount});
+    setBookData(shelf.id, call, newStatus, newCount);
+    renderCurrentShelf();
+}
+
+// ---------- 编辑书名 ----------
+function editTitle(call){
+    if(editMode) return;
+    const shelf = shelves[currentIndex];
+    if(!shelf || !shelf.titleMap) return;
+    const currentTitle = shelf.titleMap[call] || '';
+    const newTitle = prompt(`编辑索书号 ${call} 的书名：`, currentTitle === '无馆藏信息' ? '' : currentTitle);
+    if(newTitle !== null){
+        shelf.titleMap[call] = newTitle.trim() || '无馆藏信息';
+        hasUnsaved = true;
+        document.getElementById('unsavedIndicator').style.display='inline-block';
+        renderCurrentShelf();
+    }
+}
+
+// ---------- 批量操作 ----------
+function toggleBookSelection(call){
+    if(selectedBooks.has(call)) selectedBooks.delete(call);
+    else selectedBooks.add(call);
+    updateSelectedCount();
+    renderCurrentShelf();
+}
+
+function updateSelectedCount(){
+    document.getElementById('selectedCount').innerText = selectedBooks.size;
+}
+
+function batchSetStatus(status){
+    if(selectedBooks.size === 0){
+        alert("请先选择图书");
+        return;
+    }
+    const shelf = shelves[currentIndex];
+    for(let call of selectedBooks){
+        const key = `${shelf.id}|${call}`;
+        const current = getFinalBookData(shelf.id, call);
+        let newCount = current.borrowCount;
+        if(status === 'borrowed' && current.status === 'available'){
+            newCount = current.borrowCount + 1;
+        }
+        setBookData(shelf.id, call, status, newCount);
+    }
+    selectedBooks.clear();
+    updateSelectedCount();
+    renderCurrentShelf();
+}
+
+function batchDeleteBooks(){
+    if(selectedBooks.size === 0){
+        alert("请先选择要删除的图书");
+        return;
+    }
+    if(!confirm(`确定删除 ${selectedBooks.size} 本图书吗？（仅在编辑模式下有效）`)) return;
+    const shelf = shelves[currentIndex];
+    const toRemove = Array.from(selectedBooks);
+    shelf.bookList = shelf.bookList.filter(call => !toRemove.includes(call));
+    for(let call of toRemove){
+        const key = `${shelf.id}|${call}`;
+        pendingData.delete(key);
+    }
+    selectedBooks.clear();
+    updateSelectedCount();
+    hasUnsaved = true;
+    document.getElementById('unsavedIndicator').style.display='inline-block';
+    renderCurrentShelf();
+}
+
+function clearSelection(){
+    selectedBooks.clear();
+    updateSelectedCount();
+    renderCurrentShelf();
+}
+
+// ---------- 编辑模式 ----------
+function enterEditMode(){
+    if(editMode) return;
+    editMode = true;
+    document.getElementById('batchActions').style.display = 'flex';
+    document.getElementById('addBookArea').style.display = 'flex';
+    document.getElementById('editModeBtn').style.display = 'none';
+    selectedBooks.clear();
+    updateSelectedCount();
+    renderCurrentShelf();
+}
+
+function exitEditMode(){
+    if(!editMode) return;
+    if(hasUnsaved){
+        if(!confirm("退出编辑会丢失未保存的修改，是否继续？")) return;
+    }
+    editMode = false;
+    document.getElementById('batchActions').style.display = 'none';
+    document.getElementById('addBookArea').style.display = 'none';
+    document.getElementById('editModeBtn').style.display = 'inline-block';
+    selectedBooks.clear();
+    updateSelectedCount();
+    renderCurrentShelf();
+}
+
+function addNewBook(){
+    const input = document.getElementById('newCallNumberInput');
+    let newCall = input.value.trim();
+    if(!newCall) return;
+    if(!newCall.includes('/')){
+        alert("格式错误，应包含 '/'");
+        return;
+    }
+    const shelf = shelves[currentIndex];
+    if(shelf.bookList.includes(newCall)){
+        alert("该书已在当前书架");
+        return;
+    }
+    shelf.bookList.push(newCall);
+    shelf.bookList.sort((a,b) => naturalCompare(a,b));
+    if(shelf.bookList.length){
+        shelf.start = shelf.bookList[0];
+        shelf.end = shelf.bookList[shelf.bookList.length-1];
+    } else {
+        shelf.start = "";
+        shelf.end = "";
+    }
+    if(!shelf.titleMap) shelf.titleMap = {};
+    const found = catalogData.find(item => item.callno === newCall);
+    shelf.titleMap[newCall] = found ? found.title : '无馆藏信息';
+    hasUnsaved = true;
+    document.getElementById('unsavedIndicator').style.display='inline-block';
+    input.value = '';
+    renderCurrentShelf();
+}
+
+// ---------- 渲染 ----------
+function renderCurrentShelf(){
+    const container = document.getElementById('booksContainer');
+    const shelfLabel = document.getElementById('currentShelfLabel');
+    const pageStats = document.getElementById('pageStats');
+    const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+    const editBtn = document.getElementById('editModeBtn');
+
+    if(!shelves.length){
+        container.innerHTML = '<div class="empty-msg">📭 暂无数据，请上传Excel或重置示例</div>';
+        shelfLabel.innerText = '📭 无数据';
+        pageStats.innerText = '0 / 0';
+        prevBtn.disabled = true; nextBtn.disabled = true;
+        editBtn.style.display = 'none';
+        document.getElementById('addBookArea').style.display = 'none';
+        document.getElementById('batchActions').style.display = 'none';
+        return;
+    }
+    const shelf = shelves[currentIndex];
+    const len = spaceSettings.length || 90;
+    const thick = spaceSettings.avgThickness || 1.8;
+    const count = shelf.bookList.length;
+    const used = count * thick;
+    const remaining = len - used;
+    const pct = len>0 ? Math.min((used/len)*100,100) : 0;
+    const spaceClass = remaining < 5 ? 'space-warning' : '';
+    shelfLabel.innerText = `📚 ${shelf.id}  (${shelf.start||'空'} ～ ${shelf.end||'空'})`;
+    pageStats.innerText = `第 ${currentIndex+1} / ${shelves.length} 格`;
+    prevBtn.disabled = (currentIndex === 0);
+    nextBtn.disabled = (currentIndex === shelves.length-1);
+    editBtn.style.display = editMode ? 'none' : 'inline-block';
+
+    const bookList = shelf.bookList || [];
+    if(!bookList.length){
+        container.innerHTML = '<div class="empty-msg">该书架暂无图书</div>';
+        return;
+    }
+
+    let html = '';
+    html += `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;padding:8px 12px;background:#f1f5f9;border-radius:40px;">
+        <span>📏 已用 ${used.toFixed(1)} cm / 总 ${len} cm</span>
+        <span class="space-indicator ${spaceClass}">${pct.toFixed(0)}% 占用</span>
+        <span style="color:${remaining<5?'#991b1b':'#14532d'};">剩余 ${remaining.toFixed(1)} cm</span>
+        ${remaining < 5 ? '⚠️ 建议倒架' : ''}
+    </div>`;
+
+    html += `<div class="book-card-list">`;
+    for(let call of bookList){
+        const {status, borrowCount} = getFinalBookData(shelf.id, call);
+        const title = shelf.titleMap ? (shelf.titleMap[call] || '无馆藏信息') : '无馆藏信息';
+        let cls = `book-card status-${status}`;
+        let inner = '';
+        if(editMode){
+            cls += ' batch-selectable';
+            const checked = selectedBooks.has(call) ? 'checked' : '';
+            inner += `<input type="checkbox" class="batch-checkbox" data-call="${call}" ${checked}>`;
+        }
+        inner += `<span class="callno-click" data-call="${call}">${call}</span>`;
+        const titleClass = (title === '无馆藏信息' || title === '') ? 'title-text empty' : 'title-text';
+        const editIcon = '✏️';
+        inner += `<span class="title-edit" data-call="${call}"><span class="${titleClass}" title="${title}">${title}</span><span class="edit-icon">${editIcon}</span></span>`;
+        if(borrowCount > 0) inner += `<span class="borrow-count">📖 ${borrowCount}</span>`;
+        if(status === 'lost') inner += `<span class="lost-star">⭐</span>`;
+        html += `<div class="${cls}" data-call="${call}">${inner}</div>`;
+    }
+    html += `</div>`;
+    container.innerHTML = html;
+
+    // 事件绑定
+    if(!editMode){
+        container.querySelectorAll('.callno-click').forEach(el => {
+            const call = el.dataset.call;
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const {status, borrowCount} = getFinalBookData(shelf.id, call);
+                handleBookClick(call, status, borrowCount);
             });
-        }else{
-            if(batchMode){
-                container.querySelectorAll('.batch-checkbox').forEach(cb=>{
-                    cb.addEventListener('change', function(e){ e.stopPropagation(); const idx=parseInt(this.dataset.index); toggleBatchSelect(idx); });
-                });
-                container.querySelectorAll('.book-card.batch-selectable').forEach(el=>{
-                    el.addEventListener('click', function(e){ if(e.target.tagName==='INPUT') return; const idx=parseInt(this.dataset.index); toggleBatchSelect(idx); });
-                });
-                const confirmBtn=document.getElementById('confirmBatchDeleteBtn');
-                if(confirmBtn) confirmBtn.addEventListener('click', batchDeleteBooks);
-                const cancelBtn=document.getElementById('cancelBatchBtn');
-                if(cancelBtn) cancelBtn.addEventListener('click', cancelBatchMode);
-            }else{
-                container.querySelectorAll('.remove-book').forEach(btn=>{
-                    btn.addEventListener('click', (e)=>{ e.stopPropagation(); const idx=parseInt(btn.dataset.index); removeBookFromShelf(idx); });
-                });
-                container.querySelectorAll('.add-btn').forEach(btn=>{
-                    btn.addEventListener('click', (e)=>{ e.stopPropagation(); const call=btn.dataset.call; addBookToShelf(call); });
-                });
-                const batchBtn=document.getElementById('batchDeleteBtn');
-                if(batchBtn) batchBtn.addEventListener('click', function(){ batchMode=true; selectedBatch.clear(); renderCurrentShelf(); });
-                document.getElementById('addBookArea').style.display='flex';
-            }
-        }
-        // 快速空间调整按钮
-        const quickBtn=document.getElementById('quickSpaceBtn');
-        if(quickBtn) quickBtn.addEventListener('click', openSpaceSettings);
-        if(hasUnsaved) document.getElementById('unsavedIndicator').style.display='inline-block';
-        else document.getElementById('unsavedIndicator').style.display='none';
+        });
+        container.querySelectorAll('.title-edit').forEach(el => {
+            const call = el.dataset.call;
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                editTitle(call);
+            });
+        });
+    } else {
+        container.querySelectorAll('.batch-checkbox').forEach(cb => {
+            cb.addEventListener('change', function(e){
+                e.stopPropagation();
+                const call = this.dataset.call;
+                toggleBookSelection(call);
+            });
+        });
+        container.querySelectorAll('.book-card.batch-selectable').forEach(el => {
+            el.addEventListener('click', function(e){
+                if(e.target.tagName === 'INPUT') return;
+                const call = this.dataset.call;
+                toggleBookSelection(call);
+            });
+        });
     }
 
-    // ---------- 解析Excel ----------
-    function generateBookListFlex(class1,class2,startRaw,endRaw){
-        if(isBlank(startRaw)||isBlank(endRaw)) return [];
-        let startCall=buildCallNumber(class1,class2,startRaw);
-        let endCall=buildCallNumber(class1,class2,endRaw);
-        if(startCall===endCall) return [startCall];
-        function parse(c){ const idx=c.lastIndexOf('/'); if(idx===-1) return {prefix:c+'/',num:NaN}; const p=c.substring(0,idx+1); const n=parseInt(c.substring(idx+1),10); return {prefix:p,num:isNaN(n)?NaN:n}; }
-        const s=parse(startCall), e=parse(endCall);
-        if(s.prefix===e.prefix && !isNaN(s.num) && !isNaN(e.num) && s.num<=e.num){
-            const list=[]; for(let i=s.num;i<=e.num;i++) list.push(s.prefix+i); return list;
-        }else{
-            const list=[startCall]; if(endCall!==startCall) list.push(endCall); return list;
-        }
+    updateSelectedCount();
+    if(editMode){
+        document.getElementById('batchActions').style.display = 'flex';
+    } else {
+        document.getElementById('batchActions').style.display = 'none';
     }
-    function parseExcelToShelves(rows){
-        if(!rows||rows.length<2) return [];
-        const headers=rows[0];
-        let shelfHeaderCount=headers.filter(h=>String(h).includes('书架编号')).length;
-        let isMultiGroup=(shelfHeaderCount>1)||!String(headers[0]).includes('书架编号');
-        if(!isMultiGroup) return buildShelvesOld(rows);
-        const shelvesList=[];
-        for(let i=1;i<rows.length;i++){
-            const row=rows[i];
-            if(!row||row.length===0) continue;
-            let physicalRow=row[0]?String(row[0]).trim():'';
-            if(!physicalRow) continue;
-            for(let col=1;col+4<row.length;col+=5){
-                let shelfIdRaw=row[col]?String(row[col]).trim():'';
-                let class1=row[col+1]?String(row[col+1]).trim():'';
-                let class2=row[col+2]?String(row[col+2]).trim():'';
-                let startRaw=row[col+3]?String(row[col+3]).trim():'';
-                let endRaw=row[col+4]?String(row[col+4]).trim():'';
-                if(!shelfIdRaw) continue;
-                if(isBlank(startRaw)||isBlank(endRaw)){
-                    shelvesList.push({id:`${physicalRow} ${shelfIdRaw}`, start:"", end:"", bookList:[], physicalRow});
-                    continue;
-                }
-                let bookList;
-                try{ bookList=generateBookListFlex(class1,class2,startRaw,endRaw); }catch(e){ continue; }
-                if(bookList.length===0){
-                    shelvesList.push({id:`${physicalRow} ${shelfIdRaw}`, start:"", end:"", bookList:[], physicalRow});
-                    continue;
-                }
-                shelvesList.push({
-                    id:`${physicalRow} ${shelfIdRaw}`,
-                    start:bookList[0],
-                    end:bookList[bookList.length-1],
-                    bookList:bookList,
-                    physicalRow
-                });
-            }
-        }
-        return sortShelves(shelvesList);
-    }
-    function buildShelvesOld(rows){ const list=[]; for(let i=1;i<rows.length;i++){ const row=rows[i]; if(!row||row.length<3) continue; let id=row[0]?String(row[0]).trim():''; let start=row[1]?String(row[1]).trim():''; let end=row[2]?String(row[2]).trim():''; if(!id) continue; if(isBlank(start)||isBlank(end)){ list.push({id,start:"",end:"",bookList:[],physicalRow:id}); continue; } const parse=(s)=>{ const idx=s.lastIndexOf('/'); if(idx===-1) return {prefix:s+'/',num:NaN}; return {prefix:s.substring(0,idx+1), num:parseInt(s.substring(idx+1),10)}; }; const s=parse(start), e=parse(end); if(s.prefix===e.prefix && !isNaN(s.num) && !isNaN(e.num) && s.num<=e.num){ const arr=[]; for(let n=s.num;n<=e.num;n++) arr.push(s.prefix+n); list.push({id,start,end,bookList:arr,physicalRow:id}); }else{ list.push({id,start,end,bookList:[start,end],physicalRow:id}); } } return sortShelves(list); }
+}
 
-    // ---------- 热力图 ----------
-    function showHeatmap(){
-        if(!shelves.length){ alert("暂无书架数据，请先上传Excel或重置示例"); return; }
-        const heatData = shelves.map((shelf, idx) => {
-            const used = shelf.bookList.length;
-            let capacity = 0;
-            if(shelf.start && shelf.end){
-                const pool = generateBookListFlexFromRange(shelf.start, shelf.end);
-                capacity = pool.length;
-            }
-            if(capacity === 0) { return { used, capacity: used+1, ratio: 1, id: shelf.id, physicalRow: shelf.physicalRow, index: idx }; }
-            const ratio = Math.min(used / capacity, 1);
-            return { used, capacity, ratio, id: shelf.id, physicalRow: shelf.physicalRow, index: idx };
-        });
-        const groups = {};
-        heatData.forEach(item => {
-            const row = item.physicalRow || '其他';
-            if(!groups[row]) groups[row] = [];
-            groups[row].push(item);
-        });
-        for(let row in groups){
-            groups[row].sort((a,b) => naturalCompare(a.id.split(' ').pop() || a.id, b.id.split(' ').pop() || b.id));
-        }
-        let html = '<div class="heatmap-grid">';
-        const sortedRows = Object.keys(groups).sort((a,b) => { const na = parseInt(a,10)||0, nb = parseInt(b,10)||0; return na - nb; });
-        for(let row of sortedRows){
-            const items = groups[row];
-            html += `<div class="heatmap-row"><div class="heatmap-row-label">${row}</div>`;
-            for(let item of items){
-                const pct = Math.round(item.ratio * 100);
-                let color;
-                if(pct <= 50){
-                    const g = 220, r = Math.round(220 * (pct/50));
-                    color = `rgb(${r}, ${g}, 80)`;
-                } else {
-                    const r = 220, g = Math.round(220 * (1 - (pct-50)/50));
-                    color = `rgb(${r}, ${g}, 80)`;
-                }
-                const border = pct >= 85 ? '2px solid #ef4444' : '1px solid transparent';
-                html += `<div class="heatmap-item" style="background:${color};border:${border};" data-index="${item.index}">
-                    <span class="shelf-id">${item.id.split(' ').pop()}</span>
-                    <span class="percent">${pct}% (${item.used}/${item.capacity})</span>
-                </div>`;
-            }
-            html += '</div>';
+// ---------- 热力图 ----------
+function showHeatmap(){
+    if(!shelves.length){ alert("暂无书架数据"); return; }
+    const heatData = shelves.map((shelf, idx) => {
+        const used = shelf.bookList.length;
+        let capacity = 0;
+        if(shelf.start && shelf.end){ const pool = generateBookListFlexFromRange(shelf.start, shelf.end); capacity = pool.length; }
+        if(capacity === 0) { return { used, capacity: used+1, ratio: 1, id: shelf.id, physicalRow: shelf.physicalRow, index: idx }; }
+        const ratio = Math.min(used / capacity, 1);
+        return { used, capacity, ratio, id: shelf.id, physicalRow: shelf.physicalRow, index: idx };
+    });
+    const groups = {};
+    heatData.forEach(item => { const row = item.physicalRow || '其他'; if(!groups[row]) groups[row] = []; groups[row].push(item); });
+    for(let row in groups){ groups[row].sort((a,b) => naturalCompare(a.id.split(' ').pop() || a.id, b.id.split(' ').pop() || b.id)); }
+    let html = '<div class="heatmap-grid">';
+    const sortedRows = Object.keys(groups).sort((a,b) => { const na = parseInt(a,10)||0, nb = parseInt(b,10)||0; return na - nb; });
+    for(let row of sortedRows){
+        const items = groups[row];
+        html += `<div class="heatmap-row"><div class="heatmap-row-label">${row}</div>`;
+        for(let item of items){
+            const pct = Math.round(item.ratio * 100);
+            let color;
+            if(pct <= 50){ const g = 220, r = Math.round(220 * (pct/50)); color = `rgb(${r}, ${g}, 80)`; }
+            else { const r = 220, g = Math.round(220 * (1 - (pct-50)/50)); color = `rgb(${r}, ${g}, 80)`; }
+            const border = pct >= 85 ? '2px solid #ef4444' : '1px solid transparent';
+            html += `<div class="heatmap-item" style="background:${color};border:${border};" data-index="${item.index}">
+                <span class="shelf-id">${item.id.split(' ').pop()}</span>
+                <span class="percent">${pct}% (${item.used}/${item.capacity})</span>
+            </div>`;
         }
         html += '</div>';
-        document.getElementById('heatmapContent').innerHTML = html;
-        document.querySelectorAll('.heatmap-item').forEach(el => {
-            el.addEventListener('click', function(){
-                const idx = parseInt(this.dataset.index);
-                document.getElementById('heatmapOverlay').style.display = 'none';
-                changeShelf(idx, true);
-            });
-        });
-        document.getElementById('heatmapOverlay').style.display = 'flex';
     }
-    function closeHeatmap(){ document.getElementById('heatmapOverlay').style.display = 'none'; }
+    html += '</div>';
+    document.getElementById('heatmapContent').innerHTML = html;
+    document.querySelectorAll('.heatmap-item').forEach(el => {
+        el.addEventListener('click', function(){ const idx = parseInt(this.dataset.index); document.getElementById('heatmapOverlay').style.display = 'none'; changeShelf(idx, true); });
+    });
+    document.getElementById('heatmapOverlay').style.display = 'flex';
+}
+function closeHeatmap(){ document.getElementById('heatmapOverlay').style.display = 'none'; }
 
-    // ---------- 拍照识别 ----------
-    let stream = null;
-    let recognizedCalls = [];
-    let selectedCalls = new Set();
-
-    async function openPhotoMode(){
-        document.getElementById('photoOverlay').style.display = 'flex';
-        const video = document.getElementById('video');
-        try {
-            stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-            video.srcObject = stream;
-            await video.play();
-        } catch(err) {
-            alert('无法打开摄像头：' + err.message);
-            closePhotoMode();
-        }
-        // 重置状态
-        recognizedCalls = [];
-        selectedCalls.clear();
-        document.getElementById('candidateArea').style.display = 'none';
-        document.getElementById('syncPhotoBtn').style.display = 'none';
-        document.getElementById('photoProgressBar').style.width = '0%';
-        document.getElementById('candidateList').innerHTML = '';
+// ---------- 拍照测距 ----------
+async function openMeasure(){
+    document.getElementById('measureOverlay').style.display = 'flex';
+    const video = document.getElementById('measureVideo');
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = stream;
+        await video.play();
+        window._measureStream = stream;
+    } catch(err) {
+        alert('无法打开摄像头：' + err.message);
+        closeMeasure();
     }
-
-    function closePhotoMode(){
-        if(stream) {
-            stream.getTracks().forEach(t => t.stop());
-            stream = null;
-        }
-        document.getElementById('photoOverlay').style.display = 'none';
-        document.getElementById('video').pause();
-    }
-
-    function captureAndRecognize(){
-        const video = document.getElementById('video');
-        const canvas = document.getElementById('canvas');
-        const context = canvas.getContext('2d');
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        context.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const imageData = canvas.toDataURL('image/jpeg', 0.9);
-        document.getElementById('photoProgressBar').style.width = '20%';
-        // 使用Tesseract识别
-        Tesseract.recognize(imageData, 'eng', {
-            logger: (m) => {
-                if(m.status === 'recognizing text') {
-                    document.getElementById('photoProgressBar').style.width = Math.min(20 + m.progress * 80, 100) + '%';
-                }
+    document.getElementById('measureCanvasWrap').style.display = 'none';
+    document.getElementById('measureResult').style.display = 'none';
+    document.getElementById('measureApplyBtn').style.display = 'none';
+    document.getElementById('measureHint').innerText = '点击「拍照」后，在照片上依次操作：先点书架左边缘 → 再点右边缘 → 输入总长度 → 再点书堆左右边缘';
+    window._measurePoints = [];
+    window._measureTotalLength = 0;
+    window._measureResult = { used: 0, total: 0, pct: 0 };
+}
+function closeMeasure(){
+    if(window._measureStream) { window._measureStream.getTracks().forEach(t => t.stop()); window._measureStream = null; }
+    document.getElementById('measureOverlay').style.display = 'none';
+    document.getElementById('measureVideo').pause();
+}
+function captureMeasure(){
+    const video = document.getElementById('measureVideo');
+    const canvas = document.getElementById('measureCanvas');
+    const wrap = document.getElementById('measureCanvasWrap');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    wrap.style.display = 'block';
+    document.getElementById('measureHint').innerHTML = '👆 现在点击照片上的书架边缘。<br>① 点击「书架左边缘」→ ② 点击「书架右边缘」→ ③ 在弹出的输入框中输入总长度(cm) → ④ 点击「书堆左边缘」→ ⑤ 点击「书堆右边缘」';
+    window._measurePoints = [];
+    canvas.onclick = function(e){
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const x = (e.clientX - rect.left) * scaleX;
+        const y = (e.clientY - rect.top) * scaleY;
+        window._measurePoints.push({x, y});
+        const ctx2 = canvas.getContext('2d');
+        ctx2.beginPath();
+        ctx2.arc(x, y, 6, 0, 2*Math.PI);
+        ctx2.fillStyle = '#ef4444';
+        ctx2.fill();
+        ctx2.strokeStyle = 'white';
+        ctx2.lineWidth = 2;
+        ctx2.stroke();
+        ctx2.fillStyle = 'white';
+        ctx2.font = '16px sans-serif';
+        ctx2.fillText(`点${window._measurePoints.length}`, x+10, y-10);
+        if(window._measurePoints.length === 2){
+            const totalLen = prompt('请输入书架总长度 (cm)：', '90');
+            if(totalLen && !isNaN(parseFloat(totalLen))){
+                window._measureTotalLength = parseFloat(totalLen);
+                document.getElementById('measureHint').innerHTML = '✅ 已记录总长度 ' + window._measureTotalLength + 'cm，现在请点击「书堆左边缘」和「书堆右边缘」';
+            } else {
+                window._measurePoints.pop();
+                window._measurePoints.pop();
+                alert('请输入有效数字');
+                return;
             }
-        }).then(({ data: { text } }) => {
-            document.getElementById('photoProgressBar').style.width = '100%';
-            // 解析文本提取索书号
-            const lines = text.split('\n');
-            const callnoRegex = /([A-Z]+\d*\.?\d*\/\d+)/g;
-            const found = [];
-            for(let line of lines){
-                let m;
-                while((m = callnoRegex.exec(line)) !== null){
-                    found.push(m[1]);
-                }
-            }
-            // 去重
-            const unique = [...new Set(found)];
-            recognizedCalls = unique;
-            selectedCalls = new Set(unique); // 默认全选
-            displayCandidates(unique);
-            document.getElementById('candidateArea').style.display = 'block';
-            document.getElementById('syncPhotoBtn').style.display = 'inline-block';
-        }).catch(err => {
-            alert('识别失败：' + err.message);
-            document.getElementById('photoProgressBar').style.width = '0%';
-        });
-    }
-
-    function displayCandidates(calls){
-        const list = document.getElementById('candidateList');
-        list.innerHTML = '';
-        const shelf = shelves[currentIndex];
-        if(!shelf) return;
-        const currentBookList = getCurrentBookList();
-        for(let call of calls){
-            const inShelf = currentBookList.includes(call);
-            const div = document.createElement('div');
-            div.className = 'candidate-item';
-            const cb = document.createElement('input');
-            cb.type = 'checkbox';
-            cb.checked = selectedCalls.has(call);
-            cb.addEventListener('change', function(e){
-                if(this.checked) selectedCalls.add(call);
-                else selectedCalls.delete(call);
-            });
-            const span = document.createElement('span');
-            span.className = 'callno';
-            span.textContent = call;
-            const badge = document.createElement('span');
-            badge.className = 'status-badge ' + (inShelf ? 'found' : 'unknown');
-            badge.textContent = inShelf ? '已在架' : '新书';
-            div.appendChild(cb);
-            div.appendChild(span);
-            div.appendChild(badge);
-            // 点击整行切换
-            div.addEventListener('click', function(e){
-                if(e.target.tagName === 'INPUT') return;
-                cb.checked = !cb.checked;
-                cb.dispatchEvent(new Event('change'));
-            });
-            list.appendChild(div);
         }
-        // 全选/取消全选按钮
-        document.getElementById('selectAllCandidates').onclick = function(){
-            document.querySelectorAll('#candidateList input[type="checkbox"]').forEach(cb => { cb.checked = true; cb.dispatchEvent(new Event('change')); });
-        };
-        document.getElementById('deselectAllCandidates').onclick = function(){
-            document.querySelectorAll('#candidateList input[type="checkbox"]').forEach(cb => { cb.checked = false; cb.dispatchEvent(new Event('change')); });
-        };
-    }
-
-    function syncPhotoToShelf(){
-        const shelf = shelves[currentIndex];
-        if(!shelf) return;
-        const selected = Array.from(selectedCalls);
-        if(selected.length === 0){
-            alert("没有选择任何索书号，无法同步");
-            return;
+        if(window._measurePoints.length === 4){
+            const dx1 = window._measurePoints[1].x - window._measurePoints[0].x;
+            const dy1 = window._measurePoints[1].y - window._measurePoints[0].y;
+            const pixelTotal = Math.sqrt(dx1*dx1 + dy1*dy1);
+            const dx2 = window._measurePoints[3].x - window._measurePoints[2].x;
+            const dy2 = window._measurePoints[3].y - window._measurePoints[2].y;
+            const pixelUsed = Math.sqrt(dx2*dx2 + dy2*dy2);
+            const cmPerPixel = window._measureTotalLength / pixelTotal;
+            const usedCm = pixelUsed * cmPerPixel;
+            const pct = (usedCm / window._measureTotalLength) * 100;
+            window._measureResult = { used: usedCm, total: window._measureTotalLength, pct: pct };
+            document.getElementById('measureResult').style.display = 'block';
+            const warn = pct > 85 ? '<span class="warning">⚠️ 占用率超过85%，建议倒架！</span>' : '';
+            document.getElementById('measureResult').innerHTML = `
+                <p>📏 书架总长：${window._measureTotalLength.toFixed(1)} cm</p>
+                <p>📚 已占用长度：${usedCm.toFixed(1)} cm</p>
+                <p>📊 占用率：${pct.toFixed(0)}%</p>
+                ${warn}
+                ${pct > 85 ? '<p>💡 建议：将末尾部分图书移至相邻空余书架。</p>' : ''}
+            `;
+            document.getElementById('measureApplyBtn').style.display = 'inline-block';
+            document.getElementById('measureHint').innerHTML = '✅ 测量完成！点击「应用到当前书架」保存结果。';
+            canvas.onclick = null;
         }
-        if(editMode){
-            // 直接替换当前pendingShelf
-            pendingShelf = selected.slice();
-        } else {
-            // 直接修改书架
-            shelf.bookList = selected.slice();
-            if(selected.length){ shelf.start = selected[0]; shelf.end = selected[selected.length-1]; }
-            else { shelf.start=""; shelf.end=""; }
-            hasUnsaved = true;
-            document.getElementById('unsavedIndicator').style.display = 'inline-block';
-        }
-        // 自动保存？
-        // 不自动保存，由用户手动保存
-        renderCurrentShelf();
-        closePhotoMode();
-        alert(`已同步 ${selected.length} 本图书到书架，请点击“保存当前排”以永久保存。`);
+    };
+}
+function applyMeasureToShelf(){
+    if(!window._measureResult.total || window._measureResult.pct === 0){
+        alert('请先完成测量');
+        return;
     }
-
-    // 手动添加候选
-    function manualAddCandidate(){
-        const input = document.getElementById('manualAddCall');
-        const val = input.value.trim();
-        if(!val) return;
-        if(!val.includes('/')){
-            alert("索书号格式错误，应包含 '/'");
-            return;
-        }
-        if(recognizedCalls.includes(val)){
-            alert("已在候选列表中");
-            return;
-        }
-        recognizedCalls.push(val);
-        selectedCalls.add(val);
-        displayCandidates(recognizedCalls);
-        input.value = '';
-    }
-
-    // ---------- 空间设置 ----------
-    function openSpaceSettings(){
-        document.getElementById('spaceSettingsOverlay').style.display = 'flex';
-        document.getElementById('shelfLength').value = spaceSettings.length || 90;
-        document.getElementById('avgThickness').value = spaceSettings.avgThickness || 1.8;
-        updateSpaceInfo();
-    }
-    function closeSpaceSettings(){
-        document.getElementById('spaceSettingsOverlay').style.display = 'none';
-    }
-    function updateSpaceInfo(){
-        const shelf = shelves[currentIndex];
-        if(!shelf) return;
-        const len = parseFloat(document.getElementById('shelfLength').value) || 90;
-        const thick = parseFloat(document.getElementById('avgThickness').value) || 1.8;
-        const count = shelf.bookList.length;
-        const used = count * thick;
-        const remaining = len - used;
-        const pct = len>0 ? Math.min((used/len)*100,100) : 0;
-        document.getElementById('spaceInfo').innerHTML = `
-            <p>当前书架：${shelf.id}</p>
-            <p>图书数量：${count} 本</p>
-            <p>已占用长度：${used.toFixed(1)} cm</p>
-            <p>剩余长度：${remaining.toFixed(1)} cm</p>
-            <p>占用率：${pct.toFixed(0)}%</p>
-            ${remaining < 5 ? '<p style="color:#991b1b;">⚠️ 剩余空间不足 5cm，建议倒架！</p>' : ''}
-        `;
-    }
-    function saveSpaceSettings(){
-        const len = parseFloat(document.getElementById('shelfLength').value) || 90;
-        const thick = parseFloat(document.getElementById('avgThickness').value) || 1.8;
-        spaceSettings.length = len;
-        spaceSettings.avgThickness = thick;
+    const shelf = shelves[currentIndex];
+    if(!shelf) return;
+    const count = shelf.bookList.length;
+    if(count > 0){
+        const avgThick = window._measureResult.used / count;
+        spaceSettings.length = window._measureResult.total;
+        spaceSettings.avgThickness = avgThick;
         saveSpaceSettings();
-        closeSpaceSettings();
-        renderCurrentShelf();
-        alert("空间设置已保存");
+        alert(`已应用到书架 ${shelf.id}\n总长 ${window._measureResult.total.toFixed(1)} cm，平均厚度 ${avgThick.toFixed(2)} cm/本`);
+    } else {
+        spaceSettings.length = window._measureResult.total;
+        saveSpaceSettings();
+        alert(`已保存总长度 ${window._measureResult.total.toFixed(1)} cm（当前书架无书，厚度未更新）`);
     }
+    closeMeasure();
+    renderCurrentShelf();
+}
 
-    // ---------- 文件上传、示例、备份、跳转、检索 ----------
-    function handleExcelFile(file){
-        const reader=new FileReader();
-        reader.onload=function(e){
-            const data=new Uint8Array(e.target.result);
-            const workbook=XLSX.read(data,{type:'array'});
-            const firstSheet=workbook.Sheets[workbook.SheetNames[0]];
-            const rows=XLSX.utils.sheet_to_json(firstSheet,{header:1,defval:""});
-            try{
-                const newShelves=parseExcelToShelves(rows);
-                if(!newShelves.length) throw new Error("未解析出有效数据");
-                if(hasUnsaved && !confirm("上传新文件会丢失当前未保存的修改，是否继续？")) return;
-                shelves=newShelves;
-                currentIndex=0;
-                saveShelvesToLocal();
-                pendingData.clear();
-                hasUnsaved=false;
-                undoStack=[];
-                if(editMode){ editMode=false; pendingShelf=null; document.getElementById('addBookArea').style.display='none'; document.getElementById('editModeBtn').style.display='inline-block'; }
-                if(batchMode){ batchMode=false; selectedBatch.clear(); }
-                renderCurrentShelf();
-                document.getElementById('fileStatus').innerHTML=`✅ 已加载 ${shelves.length} 个书架 (${file.name})`;
-            }catch(err){ alert("解析失败："+err.message); }
-        };
-        reader.readAsArrayBuffer(file);
+// ---------- 导航 ----------
+function changeShelf(newIndex, skipUnsaved=false){
+    if(newIndex === currentIndex) return;
+    if(!skipUnsaved && hasUnsaved){
+        const choice = confirm("当前排有未保存的修改，是否保存后再切换？\n“确定”保存并切换，“取消”放弃修改并切换。");
+        if(choice) saveCurrentShelfChanges();
+        else revertCurrentShelf();
     }
-    function loadDemoData(){
-        const rows=[["39排","B4-1","I","561.45","2","22","B5-1","I","561.45","270","336"],["39排","B4-2","I","","23","37","B5-2","I","","350","389"],["39排","B4-3","I","","38+","54","B5-3","I","","392","412"],["39排","B4-4","I","561.45","55","125","B5-4","I","561.45","416","440"],["39排","B4-5","I","561.45","131","188","B5-5","I","561.45","436","480"],["40排","B2-3","I","561.55","100","561.63/48"],["41排","C1-1","I","561.45","空","空"]];
-        const list=[]; for(let row of rows){ let physicalRow=row[0]; for(let col=1;col+4<row.length;col+=5){ let shelfIdRaw=row[col], class1=row[col+1], class2=row[col+2], startRaw=row[col+3], endRaw=row[col+4]; if(!shelfIdRaw) continue; if(isBlank(startRaw)||isBlank(endRaw)){ list.push({id:`${physicalRow} ${shelfIdRaw}`,start:"",end:"",bookList:[],physicalRow}); continue; } let bookList; try{ bookList=generateBookListFlex(class1,class2,startRaw,endRaw); }catch(e){ continue; } if(!bookList.length) continue; list.push({id:`${physicalRow} ${shelfIdRaw}`, start:bookList[0], end:bookList[bookList.length-1], bookList, physicalRow}); } } return sortShelves(list);
+    currentIndex = newIndex;
+    if(editMode){
+        editMode = false;
+        document.getElementById('batchActions').style.display = 'none';
+        document.getElementById('addBookArea').style.display = 'none';
+        document.getElementById('editModeBtn').style.display = 'inline-block';
+        selectedBooks.clear();
+        updateSelectedCount();
     }
-    function resetToDemo(){ if(hasUnsaved && !confirm("重置示例会丢失当前未保存的修改，确定吗？")) return; shelves=loadDemoData(); currentIndex=0; saveShelvesToLocal(); pendingData.clear(); hasUnsaved=false; undoStack=[]; if(editMode){ editMode=false; pendingShelf=null; document.getElementById('addBookArea').style.display='none'; document.getElementById('editModeBtn').style.display='inline-block'; } if(batchMode){ batchMode=false; selectedBatch.clear(); } renderCurrentShelf(); document.getElementById('fileStatus').innerHTML='📖 已切换到示例数据'; }
-    function exportBackup(){ const shelvesCopy=shelves.map(s=>({id:s.id,start:s.start,end:s.end,bookList:s.bookList,physicalRow:s.physicalRow})); const bookData=Object.fromEntries(loadBookDataMap()); const backup={shelves:shelvesCopy, bookData, space: spaceSettings, version:8}; const dataStr=JSON.stringify(backup,null,2); const blob=new Blob([dataStr],{type:"application/json"}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); const now=new Date(); const timeStr=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}_${now.getHours()}-${now.getMinutes()}-${now.getSeconds()}`; a.download=`bookshelf_backup_${timeStr}.json`; a.href=url; a.click(); URL.revokeObjectURL(url); alert("完整备份已导出"); }
-    function importBackup(file){ const reader=new FileReader(); reader.onload=function(e){ try{ const backup=JSON.parse(e.target.result); if(backup.shelves && backup.bookData){ localStorage.setItem(STORAGE_SHELVES_KEY,JSON.stringify(backup.shelves)); localStorage.setItem(STORAGE_BOOK_DATA_KEY,JSON.stringify(backup.bookData)); if(backup.space) { spaceSettings=backup.space; saveSpaceSettings(); } alert("导入成功！页面将刷新。"); location.reload(); }else{ alert("无效的备份文件"); } }catch(err){ alert("解析失败："+err.message); } }; reader.readAsText(file); }
-    function jumpToShelf(){ const input=document.getElementById('jumpInput').value.trim(); if(!input){ alert("请输入书架编号"); return; } const lower=input.toLowerCase(); let idx=-1; for(let i=0;i<shelves.length;i++){ if(shelves[i].id.toLowerCase().includes(lower)){ idx=i; break; } } if(idx===-1){ alert("未找到匹配书架"); return; } changeShelf(idx); document.getElementById('jumpInput').value=''; }
-    function searchCallNumber(){ const s=document.getElementById('searchInput').value.trim(); if(!s){ alert("请输入索书号"); return; } for(let i=0;i<shelves.length;i++){ if(shelves[i].bookList.includes(s)){ changeShelf(i); setTimeout(()=>{ alert(`找到 ${s}，位于 ${shelves[i].id}`); },100); document.getElementById('searchInput').value=''; return; } } alert("未找到"); }
-    function prevShelf(){ if(shelves.length && currentIndex>0) changeShelf(currentIndex-1); }
-    function nextShelf(){ if(shelves.length && currentIndex<shelves.length-1) changeShelf(currentIndex+1); }
-    function enterEditMode(){ if(editMode) return; if(!shelves.length) return; editMode=true; pendingShelf=[...shelves[currentIndex].bookList]; if(batchMode){ batchMode=false; selectedBatch.clear(); } renderCurrentShelf(); document.getElementById('addBookArea').style.display='flex'; document.getElementById('editModeBtn').style.display='none'; }
-    function exitEditMode(){ if(!editMode) return; if(hasUnsaved && pendingShelf!==null){ if(!confirm("退出编辑会丢失未保存的结构修改，是否继续？")) return; } editMode=false; pendingShelf=null; if(batchMode){ batchMode=false; selectedBatch.clear(); } renderCurrentShelf(); document.getElementById('addBookArea').style.display='none'; document.getElementById('editModeBtn').style.display='inline-block'; }
-    function addNewBook(){ const input=document.getElementById('newCallNumberInput'); let newCall=input.value.trim(); if(!newCall) return; if(!newCall.includes('/')){ alert("格式错误，应包含 '/'"); return; } const currentList=getCurrentBookList(); if(currentList.includes(newCall)){ alert("已存在"); return; } pendingShelf.push(newCall); hasUnsaved=true; document.getElementById('unsavedIndicator').style.display='inline-block'; input.value=''; renderCurrentShelf(); }
+    renderCurrentShelf();
+}
 
-    // ---------- 事件绑定 ----------
-    function bindEvents(){
-        document.getElementById('prevBtn').addEventListener('click',prevShelf);
-        document.getElementById('nextBtn').addEventListener('click',nextShelf);
-        document.getElementById('excelInput').addEventListener('change',function(e){ if(this.files && this.files[0]) handleExcelFile(this.files[0]); });
-        document.getElementById('saveCurrentShelfBtn').addEventListener('click',saveCurrentShelfChanges);
-        document.getElementById('undoLastBtn').addEventListener('click',undoLastStatus);
-        document.getElementById('revertShelfBtn').addEventListener('click',revertCurrentShelf);
-        document.getElementById('editModeBtn').addEventListener('click',enterEditMode);
-        document.getElementById('exitEditModeBtn').addEventListener('click',exitEditMode);
-        document.getElementById('addBookBtn').addEventListener('click',addNewBook);
-        document.getElementById('heatmapBtn').addEventListener('click',showHeatmap);
-        document.getElementById('closeHeatmapBtn').addEventListener('click',closeHeatmap);
-        document.getElementById('heatmapOverlay').addEventListener('click', function(e){ if(e.target === this) closeHeatmap(); });
-        document.getElementById('photoBtn').addEventListener('click', openPhotoMode);
-        document.getElementById('closePhotoBtn').addEventListener('click', closePhotoMode);
-        document.getElementById('captureBtn').addEventListener('click', captureAndRecognize);
-        document.getElementById('syncPhotoBtn').addEventListener('click', syncPhotoToShelf);
-        document.getElementById('manualAddBtn').addEventListener('click', manualAddCandidate);
-        document.getElementById('manualAddCall').addEventListener('keypress', function(e){ if(e.key==='Enter') manualAddCandidate(); });
-        document.getElementById('spaceSettingsBtn').addEventListener('click', openSpaceSettings);
-        document.getElementById('closeSpaceSettingsBtn').addEventListener('click', closeSpaceSettings);
-        document.getElementById('saveSpaceSettingsBtn').addEventListener('click', saveSpaceSettings);
-        document.getElementById('shelfLength').addEventListener('input', updateSpaceInfo);
-        document.getElementById('avgThickness').addEventListener('input', updateSpaceInfo);
-        document.getElementById('spaceSettingsOverlay').addEventListener('click', function(e){ if(e.target === this) closeSpaceSettings(); });
-        document.getElementById('exportStatusBtn').addEventListener('click',exportBackup);
-        document.getElementById('importStatusBackupInput').addEventListener('change',function(e){ if(this.files && this.files[0]) importBackup(this.files[0]); });
-        document.getElementById('resetDemoBtn').addEventListener('click',resetToDemo);
-        document.getElementById('jumpBtn').addEventListener('click',jumpToShelf);
-        document.getElementById('searchBtn').addEventListener('click',searchCallNumber);
-        document.getElementById('jumpInput').addEventListener('keypress',function(e){ if(e.key==='Enter') jumpToShelf(); });
-        document.getElementById('searchInput').addEventListener('keypress',function(e){ if(e.key==='Enter') searchCallNumber(); });
-        window.addEventListener('keydown',function(e){
-            if(e.key==='ArrowUp'){ e.preventDefault(); prevShelf(); }
-            else if(e.key==='ArrowDown'){ e.preventDefault(); nextShelf(); }
-            else if(e.key==='Escape' && editMode){ exitEditMode(); }
-            else if(e.key==='h' && !e.ctrlKey && !e.metaKey && document.getElementById('heatmapOverlay').style.display !== 'flex'){ showHeatmap(); }
-            else if(e.key==='Escape' && document.getElementById('heatmapOverlay').style.display === 'flex'){ closeHeatmap(); }
-            else if(e.key==='Escape' && document.getElementById('photoOverlay').style.display === 'flex'){ closePhotoMode(); }
-        });
-    }
+function prevShelf(){ if(shelves.length && currentIndex>0) changeShelf(currentIndex-1); }
+function nextShelf(){ if(shelves.length && currentIndex<shelves.length-1) changeShelf(currentIndex+1); }
+function jumpToShelf(){ const input = document.getElementById('jumpInput').value.trim(); if(!input){ alert("请输入书架编号"); return; } const lower = input.toLowerCase(); let idx = -1; for(let i=0; i<shelves.length; i++){ if(shelves[i].id.toLowerCase().includes(lower)){ idx = i; break; } } if(idx === -1){ alert("未找到匹配书架"); return; } changeShelf(idx); document.getElementById('jumpInput').value = ''; }
+function searchCallNumber(){ const s = document.getElementById('searchInput').value.trim(); if(!s){ alert("请输入索书号"); return; } for(let i=0; i<shelves.length; i++){ if(shelves[i].bookList.includes(s)){ changeShelf(i); setTimeout(()=>{ alert(`找到 ${s}，位于 ${shelves[i].id}`); },100); document.getElementById('searchInput').value = ''; return; } } alert("未找到"); }
 
-    function init(){
-        loadSpaceSettings();
-        bindEvents();
-        if(loadShelvesFromLocal() && shelves.length){
-            renderCurrentShelf();
-            document.getElementById('fileStatus').innerHTML=`📁 已从本地加载 ${shelves.length} 个书架`;
-        }else{
-            resetToDemo();
+// ---------- Excel解析 ----------
+function generateBookListFlex(class1,class2,startRaw,endRaw){
+    if(isBlank(startRaw)||isBlank(endRaw)) return [];
+    let startCall=buildCallNumber(class1,class2,startRaw);
+    let endCall=buildCallNumber(class1,class2,endRaw);
+    if(startCall===endCall) return [startCall];
+    function parse(c){ const idx=c.lastIndexOf('/'); if(idx===-1) return {prefix:c+'/',num:NaN}; const p=c.substring(0,idx+1); const n=parseInt(c.substring(idx+1),10); return {prefix:p,num:isNaN(n)?NaN:n}; }
+    const s=parse(startCall), e=parse(endCall);
+    if(s.prefix===e.prefix && !isNaN(s.num) && !isNaN(e.num) && s.num<=e.num){
+        const list=[]; for(let i=s.num;i<=e.num;i++) list.push(s.prefix+i); return list;
+    }else{
+        const list=[startCall]; if(endCall!==startCall) list.push(endCall); return list;
+    }
+}
+function parseExcelToShelves(rows){
+    if(!rows||rows.length<2) return [];
+    const headers=rows[0];
+    let shelfHeaderCount=headers.filter(h=>String(h).includes('书架编号')).length;
+    let isMultiGroup=(shelfHeaderCount>1)||!String(headers[0]).includes('书架编号');
+    if(!isMultiGroup) return buildShelvesOld(rows);
+    const shelvesList=[];
+    for(let i=1;i<rows.length;i++){
+        const row=rows[i];
+        if(!row||row.length===0) continue;
+        let physicalRow=row[0]?String(row[0]).trim():'';
+        if(!physicalRow) continue;
+        for(let col=1;col+4<row.length;col+=5){
+            let shelfIdRaw=row[col]?String(row[col]).trim():'';
+            let class1=row[col+1]?String(row[col+1]).trim():'';
+            let class2=row[col+2]?String(row[col+2]).trim():'';
+            let startRaw=row[col+3]?String(row[col+3]).trim():'';
+            let endRaw=row[col+4]?String(row[col+4]).trim():'';
+            if(!shelfIdRaw) continue;
+            if(isBlank(startRaw)||isBlank(endRaw)){
+                shelvesList.push({id:`${physicalRow} ${shelfIdRaw}`, start:"", end:"", bookList:[], physicalRow, titleMap:{}});
+                continue;
+            }
+            let bookList;
+            try{ bookList=generateBookListFlex(class1,class2,startRaw,endRaw); }catch(e){ continue; }
+            if(bookList.length===0){
+                shelvesList.push({id:`${physicalRow} ${shelfIdRaw}`, start:"", end:"", bookList:[], physicalRow, titleMap:{}});
+                continue;
+            }
+            shelvesList.push({
+                id:`${physicalRow} ${shelfIdRaw}`,
+                start:bookList[0],
+                end:bookList[bookList.length-1],
+                bookList:bookList,
+                physicalRow,
+                titleMap:{}
+            });
         }
     }
-    init();
+    return sortShelves(shelvesList);
+}
+function buildShelvesOld(rows){ const list=[]; for(let i=1;i<rows.length;i++){ const row=rows[i]; if(!row||row.length<3) continue; let id=row[0]?String(row[0]).trim():''; let start=row[1]?String(row[1]).trim():''; let end=row[2]?String(row[2]).trim():''; if(!id) continue; if(isBlank(start)||isBlank(end)){ list.push({id,start:"",end:"",bookList:[],physicalRow:id, titleMap:{}}); continue; } const parse=(s)=>{ const idx=s.lastIndexOf('/'); if(idx===-1) return {prefix:s+'/',num:NaN}; return {prefix:s.substring(0,idx+1), num:parseInt(s.substring(idx+1),10)}; }; const s=parse(start), e=parse(end); if(s.prefix===e.prefix && !isNaN(s.num) && !isNaN(e.num) && s.num<=e.num){ const arr=[]; for(let n=s.num;n<=e.num;n++) arr.push(s.prefix+n); list.push({id,start,end,bookList:arr,physicalRow:id, titleMap:{}}); }else{ list.push({id,start,end,bookList:[start,end],physicalRow:id, titleMap:{}}); } } return sortShelves(list); }
+
+// ---------- 示例数据 ----------
+function loadDemoData(){
+    const rows=[["39排","B4-1","I","561.45","2","22","B5-1","I","561.45","270","336"],["39排","B4-2","I","","23","37","B5-2","I","","350","389"],["39排","B4-3","I","","38+","54","B5-3","I","","392","412"],["39排","B4-4","I","561.45","55","125","B5-4","I","561.45","416","440"],["39排","B4-5","I","561.45","131","188","B5-5","I","561.45","436","480"],["40排","B2-3","I","561.55","100","561.63/48"],["41排","C1-1","I","561.45","空","空"]];
+    const list=[]; for(let row of rows){ let physicalRow=row[0]; for(let col=1;col+4<row.length;col+=5){ let shelfIdRaw=row[col], class1=row[col+1], class2=row[col+2], startRaw=row[col+3], endRaw=row[col+4]; if(!shelfIdRaw) continue; if(isBlank(startRaw)||isBlank(endRaw)){ list.push({id:`${physicalRow} ${shelfIdRaw}`,start:"",end:"",bookList:[],physicalRow, titleMap:{}}); continue; } let bookList; try{ bookList=generateBookListFlex(class1,class2,startRaw,endRaw); }catch(e){ continue; } if(!bookList.length) continue; list.push({id:`${physicalRow} ${shelfIdRaw}`, start:bookList[0], end:bookList[bookList.length-1], bookList, physicalRow, titleMap:{}}); } } return sortShelves(list);
+}
+function resetToDemo(){ if(hasUnsaved && !confirm("重置示例会丢失当前未保存的修改，确定吗？")) return; shelves=loadDemoData(); currentIndex=0; saveShelvesToLocal(); pendingData.clear(); hasUnsaved=false; undoStack=[]; if(editMode){ editMode=false; document.getElementById('batchActions').style.display='none'; document.getElementById('addBookArea').style.display='none'; document.getElementById('editModeBtn').style.display='inline-block'; selectedBooks.clear(); } if(catalogData.length) matchCatalogToShelves(); renderCurrentShelf(); document.getElementById('fileStatus').innerHTML='📖 已切换到示例数据'; }
+
+// ---------- 文件上传 ----------
+function handleExcelFile(file){
+    const reader=new FileReader();
+    reader.onload=function(e){
+        const data=new Uint8Array(e.target.result);
+        const workbook=XLSX.read(data,{type:'array'});
+        const firstSheet=workbook.Sheets[workbook.SheetNames[0]];
+        const rows=XLSX.utils.sheet_to_json(firstSheet,{header:1,defval:""});
+        try{
+            const newShelves=parseExcelToShelves(rows);
+            if(!newShelves.length) throw new Error("未解析出有效数据");
+            if(hasUnsaved && !confirm("上传新文件会丢失当前未保存的修改，是否继续？")) return;
+            shelves=newShelves;
+            currentIndex=0;
+            saveShelvesToLocal();
+            pendingData.clear();
+            hasUnsaved=false;
+            undoStack=[];
+            if(editMode){ editMode=false; document.getElementById('batchActions').style.display='none'; document.getElementById('addBookArea').style.display='none'; document.getElementById('editModeBtn').style.display='inline-block'; selectedBooks.clear(); }
+            if(catalogData.length) matchCatalogToShelves();
+            renderCurrentShelf();
+            document.getElementById('fileStatus').innerHTML=`✅ 已加载 ${shelves.length} 个书架 (${file.name})`;
+        }catch(err){ alert("解析失败："+err.message); }
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+function exportBackup(){ const shelvesCopy=shelves.map(s=>({id:s.id,start:s.start,end:s.end,bookList:s.bookList,physicalRow:s.physicalRow,titleMap:s.titleMap||{}})); const bookData=Object.fromEntries(loadBookDataMap()); const backup={shelves:shelvesCopy, bookData, space: spaceSettings, catalog: catalogData, version:'v16'}; const dataStr=JSON.stringify(backup,null,2); const blob=new Blob([dataStr],{type:"application/json"}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); const now=new Date(); const timeStr=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}_${now.getHours()}-${now.getMinutes()}-${now.getSeconds()}`; a.download=`bookshelf_backup_${timeStr}.json`; a.href=url; a.click(); URL.revokeObjectURL(url); alert("完整备份已导出"); }
+function importBackup(file){ const reader=new FileReader(); reader.onload=function(e){ try{ const backup=JSON.parse(e.target.result); if(backup.shelves && backup.bookData){ localStorage.setItem(STORAGE_SHELVES_KEY,JSON.stringify(backup.shelves)); localStorage.setItem(STORAGE_BOOK_DATA_KEY,JSON.stringify(backup.bookData)); if(backup.space) { spaceSettings=backup.space; saveSpaceSettings(); } if(backup.catalog) { catalogData=backup.catalog; localStorage.setItem(STORAGE_CATALOG_KEY,JSON.stringify(catalogData)); } alert("导入成功！页面将刷新。"); location.reload(); }else{ alert("无效的备份文件"); } }catch(err){ alert("解析失败："+err.message); } }; reader.readAsText(file); }
+
+// ---------- 绑定事件 ----------
+function bindEvents(){
+    document.getElementById('prevBtn').addEventListener('click',prevShelf);
+    document.getElementById('nextBtn').addEventListener('click',nextShelf);
+    document.getElementById('excelInput').addEventListener('change',function(e){ if(this.files && this.files[0]) handleExcelFile(this.files[0]); });
+    document.getElementById('catalogInput').addEventListener('change',function(e){ if(this.files && this.files[0]) loadCatalogFromFile(this.files[0]); });
+    document.getElementById('syncAllBtn').addEventListener('click', syncAllShelves);
+    document.getElementById('saveAllBtn').addEventListener('click', saveAllData);
+    document.getElementById('saveCurrentShelfBtn').addEventListener('click', saveCurrentShelfChanges);
+    document.getElementById('undoLastBtn').addEventListener('click', undoLastStatus);
+    document.getElementById('revertShelfBtn').addEventListener('click', revertCurrentShelf);
+    document.getElementById('editModeBtn').addEventListener('click', enterEditMode);
+    document.getElementById('exitEditModeBtn').addEventListener('click', exitEditMode);
+    document.getElementById('addBookBtn').addEventListener('click', addNewBook);
+    document.getElementById('heatmapBtn').addEventListener('click', showHeatmap);
+    document.getElementById('closeHeatmapBtn').addEventListener('click', closeHeatmap);
+    document.getElementById('heatmapOverlay').addEventListener('click', function(e){ if(e.target === this) closeHeatmap(); });
+    document.getElementById('photoMeasureBtn').addEventListener('click', openMeasure);
+    document.getElementById('measureCaptureBtn').addEventListener('click', captureMeasure);
+    document.getElementById('measureApplyBtn').addEventListener('click', applyMeasureToShelf);
+    document.getElementById('measureCloseBtn').addEventListener('click', closeMeasure);
+    document.getElementById('exportStatusBtn').addEventListener('click', exportBackup);
+    document.getElementById('importStatusBackupInput').addEventListener('change',function(e){ if(this.files && this.files[0]) importBackup(this.files[0]); });
+    document.getElementById('resetDemoBtn').addEventListener('click', resetToDemo);
+    document.getElementById('jumpBtn').addEventListener('click', jumpToShelf);
+    document.getElementById('searchBtn').addEventListener('click', searchCallNumber);
+    document.getElementById('jumpInput').addEventListener('keypress',function(e){ if(e.key==='Enter') jumpToShelf(); });
+    document.getElementById('searchInput').addEventListener('keypress',function(e){ if(e.key==='Enter') searchCallNumber(); });
+    document.getElementById('batchAvailable').addEventListener('click', function(){ batchSetStatus('available'); });
+    document.getElementById('batchBorrowed').addEventListener('click', function(){ batchSetStatus('borrowed'); });
+    document.getElementById('batchLost').addEventListener('click', function(){ batchSetStatus('lost'); });
+    document.getElementById('batchDelete').addEventListener('click', batchDeleteBooks);
+    document.getElementById('clearSelection').addEventListener('click', clearSelection);
+    window.addEventListener('keydown',function(e){
+        if(e.key==='ArrowUp'){ e.preventDefault(); prevShelf(); }
+        else if(e.key==='ArrowDown'){ e.preventDefault(); nextShelf(); }
+        else if(e.key==='Escape' && editMode){ exitEditMode(); }
+        else if(e.key==='h' && !e.ctrlKey && !e.metaKey && document.getElementById('heatmapOverlay').style.display !== 'flex'){ showHeatmap(); }
+        else if(e.key==='Escape' && document.getElementById('heatmapOverlay').style.display === 'flex'){ closeHeatmap(); }
+        else if(e.key==='Escape' && document.getElementById('measureOverlay').style.display === 'flex'){ closeMeasure(); }
+    });
+}
+
+// ---------- 初始化 ----------
+function init(){
+    const catalogStored = localStorage.getItem(STORAGE_CATALOG_KEY);
+    if(catalogStored){
+        try{ catalogData = JSON.parse(catalogStored); }catch(e){}
+    }
+    loadSpaceSettings();
+    if(loadShelvesFromLocal() && shelves.length){
+        if(catalogData.length) matchCatalogToShelves();
+        renderCurrentShelf();
+        document.getElementById('fileStatus').innerHTML = `📁 已从本地加载 ${shelves.length} 个书架`;
+    } else {
+        resetToDemo();
+    }
+    bindEvents();
+}
+init();
 </script>
 </body>
 </html>
